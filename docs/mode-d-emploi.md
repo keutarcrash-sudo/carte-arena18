@@ -99,6 +99,8 @@ Le bouton tire au sort un produit de toute la carte (avec un de ses formats). Il
 1. Vérifiez que le Sheet est toujours publié : Fichier → Partager → Publier sur le Web. Les deux onglets doivent être publiés.
 2. Sur GitHub, ouvrez l'onglet **« Actions »** du dépôt. Une **coche verte** signifie que tout va bien. Une **croix rouge** : envoyez-nous la capture.
 
+**GitHub vous envoie un e-mail « scheduled workflow disabled ».** Cela ne devrait pas arriver (la carte fait le nécessaire chaque mois), mais si c'est le cas : ouvrez l'onglet « Actions » du dépôt, cliquez sur « Mettre la carte en ligne », puis sur le bouton **« Enable workflow »**.
+
 **Le Sheet est en panne ou a été vidé par erreur.** La carte continue de s'afficher avec la **copie de secours**, refaite chaque nuit à partir du Sheet. Par sécurité, la copie n'est pas remplacée si le Sheet est vide ou s'il a perdu plus de la moitié de ses produits d'un coup.
 
 ## Données personnelles (RGPD)

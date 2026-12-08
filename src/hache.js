@@ -6,14 +6,17 @@
  * @param {() => number} aleatoire
  */
 export function tirer(carte, dernierNom, aleatoire = Math.random) {
-  const tous = [];
+  const pioche = (liste) => liste[Math.min(liste.length - 1, Math.floor(aleatoire() * liste.length))];
+  const candidats = [];
   for (const rubrique of carte?.rubriques ?? []) {
     for (const produit of rubrique.produits) {
-      for (const prix of produit.prix) if (prix.centimes !== null) tous.push({ rubrique, produit, prix });
+      const prix = produit.prix.filter((x) => x.centimes !== null);
+      if (prix.length > 0) candidats.push({ rubrique, produit, prix });
     }
   }
-  if (tous.length === 0) return null;
-  const autres = tous.filter((t) => t.produit.nom !== dernierNom);
-  const choix = autres.length > 0 ? autres : tous;
-  return choix[Math.min(choix.length - 1, Math.floor(aleatoire() * choix.length))];
+  if (candidats.length === 0) return null;
+  const autres = candidats.filter((c) => c.produit.nom !== dernierNom);
+  // D'abord un produit (chacun a la même chance), puis un de ses formats.
+  const { rubrique, produit, prix } = pioche(autres.length > 0 ? autres : candidats);
+  return { rubrique, produit, prix: pioche(prix) };
 }

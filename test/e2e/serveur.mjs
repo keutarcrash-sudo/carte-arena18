@@ -37,7 +37,7 @@ export function demarrer() {
         return corps === null ? envoyer(404, 'text/plain', 'introuvable') : envoyer(200, TYPES['.csv'], corps);
       }
       if (url.pathname === '/secours.json') {
-        return envoyer(200, TYPES['.json'], JSON.stringify({ genereLe: new Date().toISOString(), carte: await carteDepart() }));
+        return envoyer(200, TYPES['.json'], JSON.stringify({ genereLe: '2026-01-01T03:17:00.000Z', carte: await carteDepart() }));
       }
       if (url.pathname === '/pages/essai.html') {
         const p = url.searchParams;

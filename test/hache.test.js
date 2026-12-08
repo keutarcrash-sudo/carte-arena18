@@ -34,3 +34,10 @@ test('tirer sur une carte à un seul produit renvoie toujours ce produit', () =>
 test('tirer sur une carte vide renvoie null', () => {
   assert.equal(tirer({ rubriques: [] }, null), null);
 });
+
+test('tirer choisit d\'abord un produit (sans favoriser ceux à plusieurs formats), puis un format', () => {
+  const carte = construireCarte(parseCSV('rubrique,nom,prix,formats\nBières,Pils,"3 | 4 | 6 | 17",25 cl | 33 cl | 50 cl | 1,5 L\nSofts,Coca,3,\n'), []);
+  const suite = [0.6, 0];
+  const t = tirer(carte, null, () => suite.shift());
+  assert.equal(t.produit.nom, 'Coca');
+});

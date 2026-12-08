@@ -114,12 +114,37 @@ test('nom très long : toujours pas de défilement horizontal', async () => {
   await ctx.close();
 });
 
+test('nom très long tiré par la hache : le prix reste visible', async () => {
+  const { page, ctx } = await ouvrir(essai({ produits: '/csv/produits-long.csv' }));
+  const r = await dansCarte(page, (racine) => {
+    for (let i = 0; i < 2000; i++) {
+      racine.querySelector('[data-axe]').click();
+      if (racine.querySelector('.draw b').textContent.startsWith('Supercali')) break;
+    }
+    const pp = racine.querySelector('.draw .pp').getBoundingClientRect();
+    const draw = racine.querySelector('.draw').getBoundingClientRect();
+    return { nom: racine.querySelector('.draw b').textContent, prixDroite: pp.right, cadreDroite: draw.right };
+  });
+  assert.match(r.nom, /^Supercali/);
+  assert.ok(r.prixDroite <= r.cadreDroite, `prix à ${r.prixDroite}px, cadre à ${r.cadreDroite}px`);
+  await ctx.close();
+});
+
+test('lien abîmé (#la-carte-%E0) : la carte fraîche arrive quand même', async () => {
+  const memoire = await carteDepart();
+  memoire.rubriques[0].produits[0].prix[0].centimes = 999;
+  const { page, ctx } = await ouvrir(essai({ produits: '/csv/produits.csv?delai=300' }) + '#la-carte-%E0', {},
+    (p) => p.addInitScript((v) => localStorage.setItem('arena18-carte-v1', v), JSON.stringify({ sauveLe: Date.now(), carte: memoire })));
+  await page.waitForFunction(() => !document.querySelector('#la-carte').shadowRoot.textContent.includes('9,99'), null, { timeout: 5000 });
+  await ctx.close();
+});
+
 test('remplacement sans saut quand le Sheet arrive en retard', async () => {
   const memoire = await carteDepart();
   const lancelot = memoire.rubriques.find((r) => r.id === 'bieres-pression').produits.find((p) => p.nom === 'Lancelot Pils');
   lancelot.prix[0].centimes = 999;
   const { page, ctx } = await ouvrir(essai({ produits: '/csv/produits.csv?delai=1000', rubriques: '/csv/rubriques.csv?delai=1000' }), {},
-    (p) => p.addInitScript((v) => localStorage.setItem('arena18-carte-v1', v), JSON.stringify({ sauveLe: 1, carte: memoire })));
+    (p) => p.addInitScript((v) => localStorage.setItem('arena18-carte-v1', v), JSON.stringify({ sauveLe: Date.now(), carte: memoire })));
   assert.ok(await dansCarte(page, (r) => r.textContent.includes('9,99')));
   await dansCarte(page, (r) => r.querySelector('#r-bieres-pression').scrollIntoView());
   const y0 = await page.evaluate(() => scrollY);

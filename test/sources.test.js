@@ -90,3 +90,30 @@ test('stockage qui plante (mode privé) : aucune erreur ne remonte', async () =>
   await chargerCarte(o);
   assert.deepEqual(appels.map((a) => a.origine), ['sheet']);
 });
+
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+test('Sheet qui répond après le délai : la carte est quand même mise à jour et mémorisée', async () => {
+  const stockage = fauxStockage();
+  const tard = () => attendre(120).then(() => reponse(PROD2));
+  const { o, appels } = options({
+    stockage, delaiMs: 20,
+    fetchFn: fauxFetch({ P: tard, R: () => attendre(120).then(() => reponse(RUB)), S: () => reponse({ genereLe: 'x', carte: carteDe(950) }) }),
+  });
+  await chargerCarte(o);
+  assert.deepEqual(appels.map((a) => a.origine), ['secours']);
+  await attendre(250);
+  assert.deepEqual(appels.map((a) => a.origine), ['secours', 'sheet']);
+  assert.ok(stockage.d['arena18-carte-v1']);
+});
+
+test('mémoire plus ancienne que la copie de secours : la copie de secours prend le relais', async () => {
+  const stockage = fauxStockage({ 'arena18-carte-v1': JSON.stringify({ sauveLe: Date.parse('2026-01-01'), carte: carteDe(800) }) });
+  const { o, appels } = options({
+    stockage, delaiMs: 50,
+    fetchFn: fauxFetch({ P: () => reponse('boom', 500), R: () => reponse(RUB), S: () => reponse({ genereLe: '2026-12-01T03:17:00Z', carte: carteDe(950) }) }),
+  });
+  await chargerCarte(o);
+  await attendre(20);
+  assert.deepEqual(appels.map((a) => a.origine), ['memoire', 'secours']);
+});

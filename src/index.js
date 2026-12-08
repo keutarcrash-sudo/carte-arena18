@@ -48,7 +48,8 @@ function demarrer() {
       premierRendu = false;
       const m = location.hash.match(/^#(carte|la-carte)(?:-(.+))?$/);
       if (m) {
-        const id = m[2] ? decodeURIComponent(m[2]) : null;
+        let id = null;
+        try { id = m[2] ? decodeURIComponent(m[2]) : null; } catch { /* lien abîmé : haut de la carte */ }
         if (!id || !allerA(racine, id, haut)) hote.scrollIntoView();
       }
     } else if (window.scrollY !== y) {

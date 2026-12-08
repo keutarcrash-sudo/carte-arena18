@@ -1,7 +1,7 @@
 // Construit le dossier dist/ publié sur GitHub Pages.
 import { build } from 'esbuild';
-import sharp from 'sharp';
-import { mkdir, rm, copyFile, readdir } from 'node:fs/promises';
+import { preparerPhotos } from './photos.mjs';
+import { mkdir, rm, copyFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const racine = new URL('..', import.meta.url);
@@ -24,14 +24,7 @@ for (const g of GRAISSES) {
   await copyFile(chemin(`node_modules/@fontsource/montserrat/files/${f}`), chemin(`dist/fonts/${f}`));
 }
 
-for (const f of await readdir(chemin('photos-source'))) {
-  if (f.endsWith('.png')) { await copyFile(chemin(`photos-source/${f}`), chemin(`dist/photos/${f}`)); continue; }
-  if (!/\.jpe?g$/i.test(f)) continue;
-  const nom = f.replace(/\.jpe?g$/i, '');
-  const image = () => sharp(chemin(`photos-source/${f}`)).rotate().resize({ width: 1200, withoutEnlargement: true });
-  await image().webp({ quality: 78 }).toFile(chemin(`dist/photos/${nom}.webp`));
-  await image().jpeg({ quality: 80, progressive: true, mozjpeg: true }).toFile(chemin(`dist/photos/${nom}.jpg`));
-}
+await preparerPhotos(chemin('photos-source'), chemin('dist/photos'));
 
 await copyFile(chemin('page/index.html'), chemin('dist/index.html'));
 if (existsSync(chemin('secours.json'))) await copyFile(chemin('secours.json'), chemin('dist/secours.json'));

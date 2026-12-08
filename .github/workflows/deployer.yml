@@ -42,13 +42,22 @@ jobs:
       - name: Copie de secours depuis le Google Sheet
         run: node scripts/secours.mjs
 
-      - name: Enregistrer la copie de secours si elle a changé
+      # GitHub met en pause les tâches de nuit d'un dépôt public après 60 jours sans commit.
+      # Le 1er de chaque mois, on note donc la date dans .github/veille.txt pour garder la tâche active.
+      - name: Veille mensuelle
+        if: github.event_name == 'schedule'
         run: |
-          if ! git diff --quiet -- secours.json; then
+          if [ "$(date -u +%d)" = "01" ]; then date -u +%Y-%m-%dT%H:%M:%SZ > .github/veille.txt; fi
+
+      - name: Enregistrer la copie de secours si elle a changé
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add secours.json .github/veille.txt 2>/dev/null || git add secours.json
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add secours.json
             git commit -m "chore: copie de secours"
+            git pull --rebase --quiet
             git push
           fi
 
