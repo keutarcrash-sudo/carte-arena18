@@ -7,12 +7,13 @@
   color:var(--ink);background:#fff;text-align:left;-webkit-text-size-adjust:100%;
   overflow-x:clip;
 }
-.a18 *,.a18 *::before,.a18 *::after{box-sizing:border-box;margin:0;padding:0}
-.a18 img{display:block;max-width:100%;border:0}
-.a18 picture{display:contents}
-.a18 a{color:inherit;text-decoration:none}
+:where(.a18) *,:where(.a18) *::before,:where(.a18) *::after{box-sizing:border-box;margin:0;padding:0}
+:where(.a18) img{display:block;max-width:100%;border:0}
+:where(.a18) picture{display:contents}
+:where(.a18) source{display:none}
+:where(.a18) a{color:inherit;text-decoration:none}
 .a18 .num{font-variant-numeric:tabular-nums}
-.a18 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+:where(.a18) button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 .a18 :focus-visible{outline:3px solid var(--court);outline-offset:2px}
 .a18 section[data-rubrique]{scroll-margin-top:64px}
 
@@ -67,14 +68,15 @@
 .band.uni::before{background:linear-gradient(90deg,rgba(10,22,40,.35),rgba(10,22,40,0))}
 .band .in{position:absolute;z-index:2;left:14px;bottom:14px;right:14px}
 .band small{display:inline-block;font-size:11.5px;font-weight:800;background:var(--cyan);color:var(--ink);border-radius:4px;padding:2px 7px;margin-bottom:6px}
-.band h3{font-weight:900;font-style:italic;font-size:40px;text-transform:uppercase;line-height:.88;letter-spacing:-.02em;overflow-wrap:anywhere}
+.band h3{font-weight:900;font-style:italic;font-size:min(40px,9vw);text-transform:uppercase;line-height:.88;letter-spacing:-.02em;overflow-wrap:anywhere}
 .band p{font-size:12.5px;margin-top:6px;color:#E8F0FF}
 .list{padding:4px 14px}
 
 .motm{margin:14px 14px 4px;border-radius:14px;overflow:hidden;background:var(--ball);display:grid;grid-template-columns:118px 1fr}
 .motm.uni{grid-template-columns:1fr}
-.motm img{width:118px;height:100%;object-fit:cover;min-height:130px}
-.motm .in{padding:12px;min-width:0}
+.motm img{grid-column:1;grid-row:1;width:118px;height:100%;object-fit:cover;min-height:130px}
+.motm .in{grid-column:2;grid-row:1;padding:12px;min-width:0}
+.motm.uni .in{grid-column:1}
 .motm .k{font-size:11px;font-weight:900;font-style:italic;text-transform:uppercase}
 .motm b{display:block;font-size:20px;font-weight:900;margin-top:4px;line-height:1;overflow-wrap:anywhere}
 .motm small{display:block;font-size:12px;margin-top:4px;line-height:1.35}
@@ -113,6 +115,10 @@
   .hero .match{left:32px;right:32px}
   .hero .vs{left:50%}
   .game,.motm{margin-left:24px;margin-right:24px}
+  .motm{grid-template-columns:240px 1fr}
+  .motm img{width:240px;min-height:170px}
+  .motm .in{padding:20px 24px}
+  .motm b{font-size:26px}
   .list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;padding:4px 24px}
   .band .in{left:24px}
   .band h3{font-size:48px}
@@ -122,3 +128,11 @@
 @media (prefers-reduced-motion:reduce){
   .a18 *,.a18 *::before,.a18 *::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- montage ---------- */
+.squelette{min-height:900px;background:linear-gradient(180deg,var(--court) 0,var(--court) 430px,var(--mist) 430px)}
+.nav{top:var(--haut,0px)}
+.a18 section[data-rubrique]{scroll-margin-top:calc(var(--haut,0px) + 64px)}
+@media (max-width:899px){ :host([data-integre]) .a18{padding-bottom:96px} }
+@keyframes lancer{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.axe.go svg{transform:none;animation:lancer .5s cubic-bezier(.2,.8,.2,1)}

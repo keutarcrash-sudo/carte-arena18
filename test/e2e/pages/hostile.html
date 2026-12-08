@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page hostile</title>
+<style>
+  * { color: red !important; font-family: serif !important; box-sizing: content-box }
+  div { padding: 40px; margin: 30px }
+  section { display: none }
+  img { border: 5px solid red; width: 30px }
+  h3, b, small { font-size: 8px; text-transform: lowercase }
+</style>
+</head>
+<body>
+<p class="temoin">Texte du thème, hors de la carte.</p>
+<div id="la-carte" data-produits="/csv/produits.csv" data-rubriques="/csv/rubriques.csv"></div>
+<script src="/carte.js" defer></script>
+</body>
+</html>
