@@ -31,10 +31,11 @@ function renderTribune(base) {
 
 const HACHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4 4 20"/><path d="M12.5 3.5c2.5-1.5 6.5-1 8 1.5-2 .5-4 2-5 4.5"/></svg>';
 
-const boisson = (r) => /boire/i.test(r.groupe);
+/** Un maillot par rubrique, comme une équipe : on les distribue dans l'ordre de la carte. */
+const MAILLOTS = ['rayures', 'cerceaux', 'moities', 'bandes', 'uni', 'echarpe', 'damier'];
 const tag = (p) => (p.tag ? `<span class="tag">${echapper(p.tag)}</span>` : '');
 
-function renderProduit(p, r) {
+function renderProduit(p, maillot) {
   if (p.prix.length > 1) {
     const cases = p.prix.map((x) => `<span><i>${echapper(x.format)}${x.libelle ? `<br>${echapper(x.libelle)}` : ''}</i>${prixCourt(x.centimes)}</span>`).join('');
     return `<div class="beer"><b>${echapper(p.nom)}${tag(p)}</b>${p.description ? `<small>${echapper(p.description)}</small>` : ''}`
@@ -42,7 +43,7 @@ function renderProduit(p, r) {
   }
   const [x] = p.prix;
   const detail = [x.format, p.description].filter(Boolean).map(echapper).join(' · ');
-  return `<div class="item"><span class="jersey${boisson(r) ? ' c' : ''}">${p.numero}</span><b>${echapper(p.nom)}${tag(p)}</b>`
+  return `<div class="item"><span class="jersey ${maillot}">${p.numero}</span><b>${echapper(p.nom)}${tag(p)}</b>`
     + `<span class="p num">${prixTexte(x.centimes)}</span>${detail ? `<small>${detail}</small>` : ''}</div>`;
 }
 
@@ -56,12 +57,12 @@ function renderHommeDuMatch(r, base) {
     + `<span class="p num">${prixTexte(prix.centimes)}</span></div></div>`;
 }
 
-function renderRubrique(r, base) {
+function renderRubrique(r, base, maillot) {
   return `<section id="r-${echapper(r.id)}" data-rubrique="${echapper(r.id)}">`
     + `<div class="band${r.photo ? '' : ' uni'}">${r.photo ? photo(base, r.photo) : ''}<div class="in">`
     + `<small>${echapper(r.nom)}</small><h3>${echapper(r.nomMatch)}</h3>${r.note ? `<p>${echapper(r.note)}</p>` : ''}</div></div>`
     + renderHommeDuMatch(r, base)
-    + `<div class="list">${r.produits.map((p) => renderProduit(p, r)).join('')}</div></section>`;
+    + `<div class="list">${r.produits.map((p) => renderProduit(p, maillot)).join('')}</div></section>`;
 }
 
 function renderNav(rubriques) {
@@ -80,7 +81,7 @@ function renderRubriquesEtTribune(rubriques, base) {
   let html = '';
   let placee = false;
   rubriques.forEach((r, i) => {
-    html += renderRubrique(r, base);
+    html += renderRubrique(r, base, MAILLOTS[i % MAILLOTS.length]);
     const suivante = rubriques[i + 1];
     if (!placee && suivante && r.groupe && suivante.groupe && suivante.groupe !== r.groupe) {
       html += renderTribune(base);

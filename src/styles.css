@@ -86,7 +86,14 @@
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 .jersey{grid-row:1/3;width:44px;height:48px;display:grid;place-items:center;font-weight:900;font-size:18px;font-style:italic;color:#fff;background:var(--court);
   clip-path:polygon(28% 0,72% 0,100% 18%,88% 36%,82% 30%,82% 100%,18% 100%,18% 30%,12% 36%,0 18%)}
-.jersey.c{background:var(--cyan);color:var(--ink)}
+.jersey{text-shadow:0 1px 0 rgba(10,22,40,.35)}
+.jersey.rayures{background:repeating-linear-gradient(90deg,var(--court) 0 6px,var(--cyan) 6px 12px)}
+.jersey.cerceaux{background:repeating-linear-gradient(180deg,var(--navy) 0 8px,var(--cyan) 8px 16px)}
+.jersey.moities{background:linear-gradient(90deg,var(--court) 50%,var(--navy) 50%)}
+.jersey.bandes{background:linear-gradient(90deg,var(--cyan) 0 24%,var(--court) 24% 76%,var(--cyan) 76%)}
+.jersey.uni{background:var(--cyan);color:var(--ink);text-shadow:none}
+.jersey.echarpe{background:linear-gradient(135deg,var(--navy) 0 36%,var(--cyan) 36% 64%,var(--navy) 64%)}
+.jersey.damier{background:repeating-conic-gradient(var(--court) 0 25%,#3F82EA 0 50%) 0 0/12px 12px}
 .item b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
 .item .p{font-size:17px;font-weight:900;white-space:nowrap}
 .item small{grid-column:2/4;overflow-wrap:anywhere;font-size:12.5px;color:var(--muted);line-height:1.4}

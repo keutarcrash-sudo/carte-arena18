@@ -75,3 +75,18 @@ test('les photos verticales sont cadrées sur le sujet dans les bandeaux', () =>
   const carte = construireCarte(parseCSV('rubrique,nom,prix\nApéro,Chips,2\n'), parseCSV('rubrique,nom match,groupe,note,photo\nApéro,L\'échauffement,,,apero-planche-table\n'));
   assert.match(renderCarte(carte, { base: '' }), /apero-planche-table\.jpg"[^>]*style="object-position:\s*50% 6\d%"/);
 });
+
+test('chaque rubrique a son propre maillot, le même pour toutes ses lignes', () => {
+  const carte = construireCarte(parseCSV('rubrique,nom,prix\nPizzas,Reine,11\nPizzas,Diavola,12\nFritures,Frites,5\nFritures,Wings,8\n'), []);
+  const html = renderCarte(carte, { base: '' });
+  const maillots = (id) => {
+    const bloc = html.slice(html.indexOf(`id="r-${id}"`));
+    return [...bloc.slice(0, bloc.indexOf('</section>')).matchAll(/class="jersey ([a-z-]+)"/g)].map((m) => m[1]);
+  };
+  const [p1, p2] = maillots('pizzas');
+  const [f1, f2] = maillots('fritures');
+  assert.ok(p1 && f1, 'chaque ligne porte un maillot');
+  assert.equal(p1, p2);
+  assert.equal(f1, f2);
+  assert.notEqual(p1, f1);
+});
