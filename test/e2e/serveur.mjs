@@ -43,7 +43,10 @@ export function demarrer() {
         const p = url.searchParams;
         const attr = ['produits', 'rubriques', 'secours'].filter((k) => p.has(k)).map((k) => ` data-${k}="${echapperAttr(p.get(k))}"`).join('');
         return envoyer(200, TYPES['.html'], `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>essai</title></head>`
-          + `<body style="margin:0"><h1>Le club-house</h1><div id="la-carte"${attr}></div><script src="/carte.js" defer></script><footer style="height:400px">pied</footer></body></html>`);
+          + `<body style="margin:0"><h1>Le club-house</h1>`
+          // pousse=1 : un bloc au-dessus de la carte grandit dès qu'on défile (comme des images chargées en retard)
+          + (p.has('pousse') ? `<div id="pousse" style="height:10px"></div><script>addEventListener('scroll',()=>{document.getElementById('pousse').style.height='300px'},{once:true})</script>` : '')
+          + `<div id="la-carte"${attr}></div><script src="/carte.js" defer></script><footer style="height:400px">pied</footer></body></html>`);
       }
       const fichier = url.pathname.startsWith('/pages/')
         ? new URL(`test/e2e${url.pathname}`, racine)

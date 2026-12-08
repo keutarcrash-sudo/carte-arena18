@@ -18,10 +18,58 @@ function cibleY(racine, id, decalageHaut) {
   return section.getBoundingClientRect().top + window.scrollY - decalageHaut - (nav?.offsetHeight ?? 0) + 1;
 }
 
+let annulerCorrection = () => {};
+
+/**
+ * Amène une rubrique sous la barre. Si la page bouge pendant le trajet (images du site chargées en
+ * retard), la position est recorrigée à l'arrivée, sauf si la personne s'est mise à défiler elle-même.
+ */
 export function allerA(racine, id, decalageHaut, doux = false) {
   const y = cibleY(racine, id, decalageHaut);
   if (y === null) return false;
+  annulerCorrection();
   window.scrollTo({ top: Math.max(0, y), behavior: doux && !mouvementReduit() ? 'smooth' : 'auto' });
+
+  let fini = false;
+  let minuteur;
+  let dernierY = window.scrollY;
+  let stable = 0;
+  let corrections = 0;
+  let veille = 0; // > 0 : arrivé, on surveille encore quelques instants
+  const debut = Date.now();
+  const arreter = () => {
+    fini = true;
+    clearTimeout(minuteur);
+    for (const ev of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(ev, arreter);
+  };
+  for (const ev of ['wheel', 'touchstart', 'keydown']) window.addEventListener(ev, arreter, { passive: true });
+  const ecart = () => {
+    const cible = cibleY(racine, id, decalageHaut);
+    if (cible === null) return 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.min(Math.max(0, cible), max) - window.scrollY;
+  };
+  const corriger = () => { corrections += 1; window.scrollTo({ top: window.scrollY + ecart(), behavior: 'auto' }); dernierY = window.scrollY; };
+  const verifier = () => {
+    if (fini || Date.now() - debut > 4000) return arreter();
+    const bouge = Math.abs(window.scrollY - dernierY) >= 1;
+    dernierY = window.scrollY;
+    if (veille > 0) {
+      if (bouge) return arreter(); // quelqu'un d'autre fait défiler : on laisse faire
+      if (Math.abs(ecart()) > 2 && corrections < 3) corriger();
+      veille -= 1;
+      if (veille === 0) return arreter();
+    } else {
+      stable = bouge ? 0 : stable + 1;
+      if (stable >= 2) {
+        if (Math.abs(ecart()) > 2 && corrections < 3) corriger();
+        veille = 6;
+      }
+    }
+    minuteur = setTimeout(verifier, 80);
+  };
+  minuteur = setTimeout(verifier, 80);
+  annulerCorrection = arreter;
   return true;
 }
 

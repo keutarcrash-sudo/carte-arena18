@@ -72,9 +72,9 @@
 .band p{font-size:12.5px;margin-top:6px;color:#E8F0FF}
 .list{padding:4px 14px}
 
-.motm{margin:14px 14px 4px;border-radius:14px;overflow:hidden;background:var(--ball);display:grid;grid-template-columns:118px 1fr}
+.motm{margin:14px 14px 4px;border-radius:14px;overflow:hidden;background:var(--ball);display:grid;grid-template-columns:118px 1fr;min-height:130px}
 .motm.uni{grid-template-columns:1fr}
-.motm img{grid-column:1;grid-row:1;width:118px;height:100%;object-fit:cover;min-height:130px}
+.motm img{grid-column:1;grid-row:1;width:118px;height:0;min-height:100%;object-fit:cover}
 .motm .in{grid-column:2;grid-row:1;padding:12px;min-width:0}
 .motm.uni .in{grid-column:1}
 .motm .k{font-size:11px;font-weight:900;font-style:italic;text-transform:uppercase}
@@ -116,7 +116,8 @@
   .hero .vs{left:50%}
   .game,.motm{margin-left:24px;margin-right:24px}
   .motm{grid-template-columns:240px 1fr}
-  .motm img{width:240px;min-height:170px}
+  .motm{min-height:170px}
+  .motm img{width:240px}
   .motm .in{padding:20px 24px}
   .motm b{font-size:26px}
   .list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;padding:4px 24px}

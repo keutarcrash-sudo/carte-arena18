@@ -63,6 +63,19 @@ test('mobile : pas de défilement horizontal, barre collante et onglet actif', a
   await ctx.close();
 });
 
+test('la page bouge pendant le défilement : on arrive quand même sur la bonne rubrique', async () => {
+  const { page, ctx } = await ouvrir(essai({ pousse: '1' }));
+  await dansCarte(page, (r) => r.querySelector('a[data-cible="bieres-pression"]').click());
+  await page.waitForTimeout(2000);
+  const r = await dansCarte(page, (racine) => ({
+    actif: racine.querySelector('.nav a.on')?.dataset.cible,
+    ecart: racine.querySelector('#r-bieres-pression').getBoundingClientRect().top - racine.querySelector('.nav').getBoundingClientRect().bottom,
+  }));
+  assert.equal(r.actif, 'bieres-pression');
+  assert.ok(Math.abs(r.ecart) <= 4, `écart ${r.ecart}px sous la barre`);
+  await ctx.close();
+});
+
 test('hache : BUT !, un prix, et deux noms différents de suite', async () => {
   const { page, ctx } = await ouvrir(essai());
   const lancer = () => dansCarte(page, (r) => { r.querySelector('[data-axe]').click(); return r.querySelector('.draw').textContent; });
@@ -121,6 +134,10 @@ test('ordinateur 1440 : listes sur deux colonnes', async () => {
   const colonnes = await dansCarte(page, (r) => [...r.querySelectorAll('.list')].map((l) => getComputedStyle(l).gridTemplateColumns.split(' ').length));
   assert.ok(colonnes.length >= 7);
   for (const c of colonnes) assert.equal(c, 2);
+  await dansCarte(page, (r) => r.querySelector('.motm').scrollIntoView());
+  await page.waitForFunction(() => document.querySelector('#la-carte').shadowRoot.querySelector('.motm img')?.complete);
+  const hauteur = await dansCarte(page, (r) => r.querySelector('.motm').getBoundingClientRect().height);
+  assert.ok(hauteur <= 240, `carte homme du match haute de ${hauteur}px`);
   assert.ok(await pasDeDefilementHorizontal(page));
   await ctx.close();
 });
