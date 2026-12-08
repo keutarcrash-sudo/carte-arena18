@@ -1,0 +1,915 @@
+{
+ "genereLe": "2026-12-08T16:35:36.442Z",
+ "carte": {
+  "rubriques": [
+   {
+    "id": "pizzas",
+    "nom": "Pizzas",
+    "nomMatch": "Les titulaires",
+    "groupe": "À manger",
+    "note": "Pizzas by Augusto. Sauce tomate à l'origan et basilic sur toutes, sauf la Montagnarde.",
+    "photo": "bar-salle-terrasse",
+    "hommeDuMatch": {
+     "nom": "Montagnarde",
+     "description": "Crème fraîche, raclette, jambon cru, champignons, mozzarella et basilic",
+     "tag": "",
+     "photo": "",
+     "numero": 7,
+     "prix": [
+      {
+       "format": "",
+       "libelle": "",
+       "centimes": 1300
+      }
+     ]
+    },
+    "produits": [
+     {
+      "nom": "Margherita",
+      "description": "Sauce tomate à l'origan, mozzarella et basilic",
+      "tag": "",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 950
+       }
+      ]
+     },
+     {
+      "nom": "Reine",
+      "description": "Sauce tomate à l'origan, mozzarella, jambon et basilic",
+      "tag": "",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1150
+       }
+      ]
+     },
+     {
+      "nom": "Trois fromages",
+      "description": "Sauce tomate à l'origan, chèvre, emmental, mozzarella et basilic",
+      "tag": "",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1250
+       }
+      ]
+     },
+     {
+      "nom": "All Pollo",
+      "description": "Sauce tomate à l'origan, mozzarella, poulet rôti halal, oignons rouges, sauce BBQ et basilic",
+      "tag": "Halal",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1300
+       }
+      ]
+     },
+     {
+      "nom": "Diavola",
+      "description": "Sauce tomate à l'origan, mozzarella, chorizo, poivrons et basilic",
+      "tag": "",
+      "photo": "",
+      "numero": 5,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1250
+       }
+      ]
+     },
+     {
+      "nom": "Orientale",
+      "description": "Sauce tomate à l'origan, mozzarella, merguez halal, poivrons et basilic",
+      "tag": "Halal",
+      "photo": "",
+      "numero": 6,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1250
+       }
+      ]
+     },
+     {
+      "nom": "Montagnarde",
+      "description": "Crème fraîche, raclette, jambon cru, champignons, mozzarella et basilic",
+      "tag": "",
+      "photo": "",
+      "numero": 7,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1300
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fritures",
+    "nom": "Fritures",
+    "nomMatch": "Le banc",
+    "groupe": "À manger",
+    "note": "Servies avec des frites.",
+    "photo": "",
+    "hommeDuMatch": null,
+    "produits": [
+     {
+      "nom": "Tenders",
+      "description": "Aiguillettes de poulet panées, servies avec des frites",
+      "tag": "",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 850
+       }
+      ]
+     },
+     {
+      "nom": "Wings",
+      "description": "Ailes de poulet, servies avec des frites",
+      "tag": "",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 850
+       }
+      ]
+     },
+     {
+      "nom": "Mozza sticks",
+      "description": "Bâtonnets de mozzarella panés, servis avec des frites",
+      "tag": "",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 850
+       }
+      ]
+     },
+     {
+      "nom": "Frites",
+      "description": "La barquette",
+      "tag": "",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "apero",
+    "nom": "Apéro",
+    "nomMatch": "L'échauffement",
+    "groupe": "À manger",
+    "note": "À partager, avant ou après la partie.",
+    "photo": "",
+    "hommeDuMatch": null,
+    "produits": [
+     {
+      "nom": "Planche mixte L",
+      "description": "Charcuteries et fromages",
+      "tag": "",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 990
+       }
+      ]
+     },
+     {
+      "nom": "Planche mixte XL",
+      "description": "Charcuteries et fromages",
+      "tag": "",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 1490
+       }
+      ]
+     },
+     {
+      "nom": "Saucissons",
+      "description": "Pur porc, comté, noisette, piment d'Espelette…",
+      "tag": "",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Chips",
+      "description": "Nature, BBQ…",
+      "tag": "",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 200
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bieres-pression",
+    "nom": "Bières pression",
+    "nomMatch": "3e mi-temps",
+    "groupe": "À boire",
+    "note": "De l'échauffement en 25 cl aux prolongations en 1,5 L.",
+    "photo": "bar-tireuse-biere",
+    "hommeDuMatch": null,
+    "produits": [
+     {
+      "nom": "Lancelot Pils",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "25 cl",
+        "libelle": "Échauffement",
+        "centimes": 320
+       },
+       {
+        "format": "33 cl",
+        "libelle": "1re période",
+        "centimes": 410
+       },
+       {
+        "format": "50 cl",
+        "libelle": "Match",
+        "centimes": 600
+       },
+       {
+        "format": "1,5 L",
+        "libelle": "Prolongations",
+        "centimes": 1750
+       }
+      ]
+     },
+     {
+      "nom": "Blanche Hermine",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "25 cl",
+        "libelle": "Échauffement",
+        "centimes": 390
+       },
+       {
+        "format": "33 cl",
+        "libelle": "1re période",
+        "centimes": 510
+       },
+       {
+        "format": "50 cl",
+        "libelle": "Match",
+        "centimes": 750
+       },
+       {
+        "format": "1,5 L",
+        "libelle": "Prolongations",
+        "centimes": 2200
+       }
+      ]
+     },
+     {
+      "nom": "Vedette IPA",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "25 cl",
+        "libelle": "Échauffement",
+        "centimes": 450
+       },
+       {
+        "format": "33 cl",
+        "libelle": "1re période",
+        "centimes": 590
+       },
+       {
+        "format": "50 cl",
+        "libelle": "Match",
+        "centimes": 900
+       },
+       {
+        "format": "1,5 L",
+        "libelle": "Prolongations",
+        "centimes": 2700
+       }
+      ]
+     },
+     {
+      "nom": "Chouffe Rouge",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "25 cl",
+        "libelle": "Échauffement",
+        "centimes": 450
+       },
+       {
+        "format": "33 cl",
+        "libelle": "1re période",
+        "centimes": 590
+       },
+       {
+        "format": "50 cl",
+        "libelle": "Match",
+        "centimes": 900
+       },
+       {
+        "format": "1,5 L",
+        "libelle": "Prolongations",
+        "centimes": 2700
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bieres-bouteille",
+    "nom": "Bières bouteille",
+    "nomMatch": "Les décapsulées",
+    "groupe": "À boire",
+    "note": "En bouteille de 33 cl.",
+    "photo": "bar-decapsuleur",
+    "hommeDuMatch": null,
+    "produits": [
+     {
+      "nom": "Desperados",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Corona",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Chouffe Blonde",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Chouffe Cherry",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Chouffe Zéro",
+      "description": "",
+      "tag": "Sans alcool",
+      "photo": "",
+      "numero": 5,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Vedette Extra White",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 6,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vins-cocktails",
+    "nom": "Vins & cocktails",
+    "nomMatch": "Les prolongations",
+    "groupe": "À boire",
+    "note": "Au verre ou à la bouteille.",
+    "photo": "",
+    "hommeDuMatch": null,
+    "produits": [
+     {
+      "nom": "IGP Oc, Chai du Comté Chardonnay",
+      "description": "",
+      "tag": "Blanc",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "Verre 12 cl",
+        "libelle": "",
+        "centimes": 380
+       },
+       {
+        "format": "Bouteille 75 cl",
+        "libelle": "",
+        "centimes": 2100
+       }
+      ]
+     },
+     {
+      "nom": "AOP Bergerac, Château La Barrière",
+      "description": "",
+      "tag": "Blanc moelleux",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "Verre 12 cl",
+        "libelle": "",
+        "centimes": 400
+       },
+       {
+        "format": "Bouteille 75 cl",
+        "libelle": "",
+        "centimes": 2200
+       }
+      ]
+     },
+     {
+      "nom": "AOP Monts de Bourgogne",
+      "description": "",
+      "tag": "Blanc",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "Verre 12 cl",
+        "libelle": "",
+        "centimes": null
+       },
+       {
+        "format": "Bouteille 75 cl",
+        "libelle": "",
+        "centimes": 3200
+       }
+      ]
+     },
+     {
+      "nom": "IGP Île de Beauté, Isula Bella",
+      "description": "",
+      "tag": "Rosé",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "Verre 12 cl",
+        "libelle": "",
+        "centimes": 380
+       },
+       {
+        "format": "Bouteille 75 cl",
+        "libelle": "",
+        "centimes": 2100
+       }
+      ]
+     },
+     {
+      "nom": "IGP Oc, Les Garrigues Merlot",
+      "description": "",
+      "tag": "Rouge",
+      "photo": "",
+      "numero": 5,
+      "prix": [
+       {
+        "format": "Verre 12 cl",
+        "libelle": "",
+        "centimes": 380
+       },
+       {
+        "format": "Bouteille 75 cl",
+        "libelle": "",
+        "centimes": 2100
+       }
+      ]
+     },
+     {
+      "nom": "Bourgogne Pinot Noir",
+      "description": "",
+      "tag": "Rouge",
+      "photo": "",
+      "numero": 6,
+      "prix": [
+       {
+        "format": "Verre 12 cl",
+        "libelle": "",
+        "centimes": null
+       },
+       {
+        "format": "Bouteille 75 cl",
+        "libelle": "",
+        "centimes": 3200
+       }
+      ]
+     },
+     {
+      "nom": "Mojito",
+      "description": "Cocktail",
+      "tag": "",
+      "photo": "",
+      "numero": 7,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 800
+       }
+      ]
+     },
+     {
+      "nom": "Virgin mojito",
+      "description": "Cocktail",
+      "tag": "Sans alcool",
+      "photo": "",
+      "numero": 8,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     },
+     {
+      "nom": "Spritz Apérol",
+      "description": "Cocktail",
+      "tag": "",
+      "photo": "",
+      "numero": 9,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 800
+       }
+      ]
+     },
+     {
+      "nom": "Spritz sans alcool",
+      "description": "Cocktail",
+      "tag": "Sans alcool",
+      "photo": "",
+      "numero": 10,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 600
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "softs-cafes",
+    "nom": "Softs & cafés",
+    "nomMatch": "Le ravito",
+    "groupe": "À boire",
+    "note": "Sans alcool, froid ou chaud.",
+    "photo": "bar-cola",
+    "hommeDuMatch": null,
+    "produits": [
+     {
+      "nom": "Coca-Cola",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 1,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Coca-Cola Cherry",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 2,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Coca-Cola Zéro",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 3,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Orangina",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 4,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Perrier",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 5,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Fuzetea",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 6,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Oasis",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 7,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Fanta",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 8,
+      "prix": [
+       {
+        "format": "33 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Red Bull",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 9,
+      "prix": [
+       {
+        "format": "25 cl",
+        "libelle": "",
+        "centimes": 400
+       }
+      ]
+     },
+     {
+      "nom": "Limonade",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 10,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 250
+       }
+      ]
+     },
+     {
+      "nom": "Jus de fruits",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 11,
+      "prix": [
+       {
+        "format": "25 cl",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Sirop à l'eau",
+      "description": "",
+      "tag": "",
+      "photo": "",
+      "numero": 12,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 200
+       }
+      ]
+     },
+     {
+      "nom": "Espresso",
+      "description": "Boisson chaude",
+      "tag": "",
+      "photo": "",
+      "numero": 13,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 180
+       }
+      ]
+     },
+     {
+      "nom": "Café allongé",
+      "description": "Boisson chaude",
+      "tag": "",
+      "photo": "",
+      "numero": 14,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 180
+       }
+      ]
+     },
+     {
+      "nom": "Café crème",
+      "description": "Boisson chaude",
+      "tag": "",
+      "photo": "",
+      "numero": 15,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 200
+       }
+      ]
+     },
+     {
+      "nom": "Chocolat",
+      "description": "Boisson chaude",
+      "tag": "",
+      "photo": "",
+      "numero": 16,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     },
+     {
+      "nom": "Thé",
+      "description": "Boisson chaude",
+      "tag": "",
+      "photo": "",
+      "numero": 17,
+      "prix": [
+       {
+        "format": "",
+        "libelle": "",
+        "centimes": 300
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

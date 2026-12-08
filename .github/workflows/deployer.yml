@@ -1,0 +1,65 @@
+# Met la carte en ligne sur GitHub Pages.
+# - à chaque modification du code (push sur main)
+# - chaque nuit à 3 h 17 (UTC) : rafraîchit la copie de secours depuis le Google Sheet
+# - à la main : onglet « Actions » > « Mettre la carte en ligne » > « Run workflow »
+name: Mettre la carte en ligne
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      - name: Copie de secours depuis le Google Sheet
+        run: node scripts/secours.mjs
+
+      - name: Enregistrer la copie de secours si elle a changé
+        run: |
+          if ! git diff --quiet -- secours.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add secours.json
+            git commit -m "chore: copie de secours"
+            git push
+          fi
+
+      - name: Construire
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deploiement
+        uses: actions/deploy-pages@v4
