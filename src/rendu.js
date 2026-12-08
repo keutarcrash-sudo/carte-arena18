@@ -81,7 +81,7 @@ export function renderCarte(carte, { base }) {
     + `<div class="draw" aria-live="polite" data-draw></div></div></section>`
     + renderNav(carte.rubriques)
     + carte.rubriques.map((r) => renderRubrique(r, base)).join('')
-    + `<footer class="final"><b>À vous de jouer</b><span>Service au bar</span></footer>`
+    + `<footer class="final"><b>À vous de jouer</b><span>Commande et paiement au bar</span></footer>`
     + `</div>`;
 }
 

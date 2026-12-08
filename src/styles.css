@@ -52,7 +52,7 @@
 /* ---------- navigation ---------- */
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:10px 12px;margin-top:14px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:900;line-height:1.1;text-align:left;background:var(--mist);font-style:italic;text-transform:uppercase}
+.nav a{flex:none;min-height:44px;display:flex;flex-direction:column;justify-content:center;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:900;line-height:1.1;text-align:left;background:var(--mist);font-style:italic;text-transform:uppercase}
 .nav a small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);font-style:normal;text-transform:none}
 .nav a.on{background:var(--court);color:#fff}
 .nav a.on small{color:#D8E6FF}
