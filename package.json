@@ -1,0 +1,17 @@
+{
+  "name": "carte-arena18",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carte du bar Arena 18, version Feuille de match",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "build": "node scripts/build.mjs",
+    "e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.js\""
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  }
+}
