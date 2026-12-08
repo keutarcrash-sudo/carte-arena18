@@ -9,7 +9,7 @@ Ensuite, les prix se changent dans un Google Sheet, sans toucher à WordPress.
 
 ```html
 <div id="la-carte"></div>
-<script src="https://VOTRE-COMPTE.github.io/carte-arena18/carte.js" defer></script>
+<script src="https://keutarcrash-sudo.github.io/carte-arena18/carte.js" defer></script>
 ```
 
 La carte est isolée du thème : elle ne modifie pas le style du site, et le thème ne modifie pas le sien.
@@ -40,7 +40,7 @@ cliquez sur **« Refuser »** dans le bandeau, puis rechargez la page.
 
 Les QR codes pointent vers la page de la carte seule, plus légère et pensée pour le téléphone :
 
-**https://VOTRE-COMPTE.github.io/carte-arena18/**
+**https://keutarcrash-sudo.github.io/carte-arena18/**
 
 ## 6. Si vous changez de thème un jour
 
