@@ -27,7 +27,14 @@ test('la carte de départ est complète et sans ligne fautive', () => {
   const bourgogne = par['vins-cocktails'].produits.find((p) => p.nom === 'AOP Monts de Bourgogne');
   assert.equal(bourgogne.prix[0].centimes, null);
   assert.deepEqual(par.pizzas.produits.filter((p) => p.tag === 'Halal').map((p) => p.nom), ['All Pollo', 'Orientale']);
-  assert.equal(par['bieres-pression'].photo, 'bar-tireuse-biere');
+  assert.equal(par['bieres-pression'].photo, 'pression-pichet');
+  assert.equal(par['bieres-pression'].hommeDuMatch.nom, 'Blanche Hermine');
+  assert.equal(par['bieres-pression'].hommeDuMatch.photo, 'pression-blanche-hermine');
+  assert.equal(par.apero.photo, 'apero-planche-table');
+  assert.equal(par.apero.hommeDuMatch.nom, 'Planche mixte XL');
+  assert.equal(par.apero.hommeDuMatch.photo, 'apero-planche-service');
+  assert.equal(par.fritures.photo, 'club-copains-table');
+  assert.equal(par['vins-cocktails'].photo, 'vins-discussion');
   assert.equal(par['bieres-pression'].note, "De l'échauffement en 25 cl aux prolongations en 1,5 L.");
   assert.equal(compterProduits(carte), 52);
 });

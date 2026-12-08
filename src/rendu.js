@@ -1,4 +1,5 @@
 import { formaterPrix } from './donnees.js';
+import { CADRAGE, TRIBUNE } from './photos-club.js';
 
 /** Rend inoffensif un texte saisi dans le Sheet avant de le mettre dans le HTML. */
 export function echapper(texte) {
@@ -11,12 +12,21 @@ const prixTexte = (centimes) => (centimes === null ? '—' : formaterPrix(centim
 const prixCourt = (centimes) => (centimes === null ? '—' : formaterPrix(centimes).replace(/ €$/, ''));
 
 // Si une photo manque : le bandeau passe en bleu uni et l'image disparaît.
-const SI_ERREUR = `var b=this.closest('.band,.motm');if(b)b.classList.add('uni');this.parentNode.remove()`;
+const SI_ERREUR = `var b=this.closest('.band,.motm');if(b)b.classList.add('uni');var f=this.closest('figure');if(f)f.remove();else this.parentNode.remove()`;
 
-function photo(base, nom, classe = '', chargement = 'lazy') {
+function photo(base, nom, classe = '', chargement = 'lazy', alt = '') {
   const n = encodeURIComponent(nom);
+  const cadrage = Object.prototype.hasOwnProperty.call(CADRAGE, nom) ? ` style="object-position:${CADRAGE[nom]}"` : '';
   return `<picture><source srcset="${echapper(base)}photos/${n}.webp" type="image/webp">`
-    + `<img${classe ? ` class="${classe}"` : ''} src="${echapper(base)}photos/${n}.jpg" alt="" loading="${chargement}" decoding="async" onerror="${SI_ERREUR}"></picture>`;
+    + `<img${classe ? ` class="${classe}"` : ''} src="${echapper(base)}photos/${n}.jpg"${cadrage} alt="${echapper(alt)}" loading="${chargement}" decoding="async" onerror="${SI_ERREUR}"></picture>`;
+}
+
+function renderTribune(base) {
+  return `<section class="tribune" aria-label="Le club-house en photos"><div class="in"><small>Le club-house</small>`
+    + `<h3>La tribune</h3><p>Ping-pong, Puissance 4, apéro entre amis : ici, on joue aussi entre deux verres.</p></div>`
+    + `<div class="defile" tabindex="0" role="group" aria-label="Photos du club-house, à faire défiler">`
+    + TRIBUNE.map((t) => `<figure>${photo(base, t.photo, '', 'lazy', t.alt)}</figure>`).join('')
+    + `</div></section>`;
 }
 
 const HACHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4 4 20"/><path d="M12.5 3.5c2.5-1.5 6.5-1 8 1.5-2 .5-4 2-5 4.5"/></svg>';
@@ -65,6 +75,21 @@ function renderNav(rubriques) {
   return `<nav class="nav" aria-label="Rubriques de la carte">${html}</nav>`;
 }
 
+/** Les rubriques, avec la tribune glissée au premier changement de groupe (sinon à la fin). */
+function renderRubriquesEtTribune(rubriques, base) {
+  let html = '';
+  let placee = false;
+  rubriques.forEach((r, i) => {
+    html += renderRubrique(r, base);
+    const suivante = rubriques[i + 1];
+    if (!placee && suivante && r.groupe && suivante.groupe && suivante.groupe !== r.groupe) {
+      html += renderTribune(base);
+      placee = true;
+    }
+  });
+  return placee ? html : html + renderTribune(base);
+}
+
 /**
  * HTML complet de la carte (sans <style>), à poser dans le Shadow DOM.
  * @param {import('./donnees.js').Carte} carte
@@ -80,8 +105,8 @@ export function renderCarte(carte, { base }) {
     + `<button type="button" class="axe" data-axe>LANCE LA HACHE ${HACHE}</button>`
     + `<div class="draw" aria-live="polite" data-draw></div></div></section>`
     + renderNav(carte.rubriques)
-    + carte.rubriques.map((r) => renderRubrique(r, base)).join('')
-    + `<footer class="final"><b>À vous de jouer</b><span>Commande et paiement au bar</span></footer>`
+    + renderRubriquesEtTribune(carte.rubriques, base)
+    + `<footer class="final">${photo(base, 'club-ambiance', 'bg')}<div class="in"><b>À vous de jouer</b><span>Commande et paiement au bar</span></div></footer>`
     + `</div>`;
 }
 

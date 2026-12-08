@@ -1,5 +1,5 @@
 {
- "genereLe": "2026-12-08T16:35:36.442Z",
+ "genereLe": "2026-12-08T18:03:47.460Z",
  "carte": {
   "rubriques": [
    {
@@ -130,7 +130,7 @@
     "nomMatch": "Le banc",
     "groupe": "À manger",
     "note": "Servies avec des frites.",
-    "photo": "",
+    "photo": "club-copains-table",
     "hommeDuMatch": null,
     "produits": [
      {
@@ -197,8 +197,21 @@
     "nomMatch": "L'échauffement",
     "groupe": "À manger",
     "note": "À partager, avant ou après la partie.",
-    "photo": "",
-    "hommeDuMatch": null,
+    "photo": "apero-planche-table",
+    "hommeDuMatch": {
+     "nom": "Planche mixte XL",
+     "description": "Charcuteries et fromages",
+     "tag": "",
+     "photo": "apero-planche-service",
+     "numero": 2,
+     "prix": [
+      {
+       "format": "",
+       "libelle": "",
+       "centimes": 1490
+      }
+     ]
+    },
     "produits": [
      {
       "nom": "Planche mixte L",
@@ -218,7 +231,7 @@
       "nom": "Planche mixte XL",
       "description": "Charcuteries et fromages",
       "tag": "",
-      "photo": "",
+      "photo": "apero-planche-service",
       "numero": 2,
       "prix": [
        {
@@ -264,8 +277,36 @@
     "nomMatch": "3e mi-temps",
     "groupe": "À boire",
     "note": "De l'échauffement en 25 cl aux prolongations en 1,5 L.",
-    "photo": "bar-tireuse-biere",
-    "hommeDuMatch": null,
+    "photo": "pression-pichet",
+    "hommeDuMatch": {
+     "nom": "Blanche Hermine",
+     "description": "",
+     "tag": "",
+     "photo": "pression-blanche-hermine",
+     "numero": 2,
+     "prix": [
+      {
+       "format": "25 cl",
+       "libelle": "Échauffement",
+       "centimes": 390
+      },
+      {
+       "format": "33 cl",
+       "libelle": "1re période",
+       "centimes": 510
+      },
+      {
+       "format": "50 cl",
+       "libelle": "Match",
+       "centimes": 750
+      },
+      {
+       "format": "1,5 L",
+       "libelle": "Prolongations",
+       "centimes": 2200
+      }
+     ]
+    },
     "produits": [
      {
       "nom": "Lancelot Pils",
@@ -300,7 +341,7 @@
       "nom": "Blanche Hermine",
       "description": "",
       "tag": "",
-      "photo": "",
+      "photo": "pression-blanche-hermine",
       "numero": 2,
       "prix": [
        {
@@ -486,7 +527,7 @@
     "nomMatch": "Les prolongations",
     "groupe": "À boire",
     "note": "Au verre ou à la bouteille.",
-    "photo": "",
+    "photo": "vins-discussion",
     "hommeDuMatch": null,
     "produits": [
      {

@@ -11,11 +11,11 @@ Fritures,Wings,"Ailes de poulet, servies avec des frites","8,50",,,,oui,
 Fritures,Mozza sticks,"Bâtonnets de mozzarella panés, servis avec des frites","8,50",,,,oui,
 Fritures,Frites,La barquette,"5,00",,,,oui,
 Apéro,Planche mixte L,Charcuteries et fromages,"9,90",,,,oui,
-Apéro,Planche mixte XL,Charcuteries et fromages,"14,90",,,,oui,
+Apéro,Planche mixte XL,Charcuteries et fromages,"14,90",,,oui,oui,apero-planche-service
 Apéro,Saucissons,"Pur porc, comté, noisette, piment d'Espelette…","6,00",,,,oui,
 Apéro,Chips,"Nature, BBQ…","2,00",,,,oui,
 Bières pression,Lancelot Pils,,"3,20 | 4,10 | 6,00 | 17,50","25 cl (Échauffement) | 33 cl (1re période) | 50 cl (Match) | 1,5 L (Prolongations)",,,oui,
-Bières pression,Blanche Hermine,,"3,90 | 5,10 | 7,50 | 22,00","25 cl (Échauffement) | 33 cl (1re période) | 50 cl (Match) | 1,5 L (Prolongations)",,,oui,
+Bières pression,Blanche Hermine,,"3,90 | 5,10 | 7,50 | 22,00","25 cl (Échauffement) | 33 cl (1re période) | 50 cl (Match) | 1,5 L (Prolongations)",,oui,oui,pression-blanche-hermine
 Bières pression,Vedette IPA,,"4,50 | 5,90 | 9,00 | 27,00","25 cl (Échauffement) | 33 cl (1re période) | 50 cl (Match) | 1,5 L (Prolongations)",,,oui,
 Bières pression,Chouffe Rouge,,"4,50 | 5,90 | 9,00 | 27,00","25 cl (Échauffement) | 33 cl (1re période) | 50 cl (Match) | 1,5 L (Prolongations)",,,oui,
 Bières bouteille,Desperados,,"6,00",33 cl,,,oui,

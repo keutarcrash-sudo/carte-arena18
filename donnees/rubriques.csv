@@ -1,8 +1,8 @@
 rubrique,nom match,groupe,note,photo
 Pizzas,Les titulaires,À manger,"Pizzas by Augusto. Sauce tomate à l'origan et basilic sur toutes, sauf la Montagnarde.",bar-salle-terrasse
-Fritures,Le banc,À manger,Servies avec des frites.,
-Apéro,L'échauffement,À manger,"À partager, avant ou après la partie.",
-Bières pression,3e mi-temps,À boire,"De l'échauffement en 25 cl aux prolongations en 1,5 L.",bar-tireuse-biere
+Fritures,Le banc,À manger,Servies avec des frites.,club-copains-table
+Apéro,L'échauffement,À manger,"À partager, avant ou après la partie.",apero-planche-table
+Bières pression,3e mi-temps,À boire,"De l'échauffement en 25 cl aux prolongations en 1,5 L.",pression-pichet
 Bières bouteille,Les décapsulées,À boire,En bouteille de 33 cl.,bar-decapsuleur
-Vins & cocktails,Les prolongations,À boire,Au verre ou à la bouteille.,
+Vins & cocktails,Les prolongations,À boire,Au verre ou à la bouteille.,vins-discussion
 Softs & cafés,Le ravito,À boire,"Sans alcool, froid ou chaud.",bar-cola

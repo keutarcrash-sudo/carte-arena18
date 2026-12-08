@@ -11,7 +11,7 @@ const depart = () => construireCarte(lire('produits.csv'), lire('rubriques.csv')
 test('renderCarte affiche toute la feuille de match', () => {
   const html = renderCarte(depart(), { base: 'https://x/' });
   for (const attendu of ['ARENA 18', 'TA FAIM', 'LANCE LA HACHE', 'Les titulaires', 'Pizzas', 'id="r-bieres-pression"',
-    '17,50', 'Halal', 'Homme du match', 'https://x/photos/bar-tireuse-biere.webp', 'href="#la-carte-pizzas"']) {
+    '17,50', 'Halal', 'Homme du match', 'https://x/photos/pression-pichet.webp', 'href="#la-carte-pizzas"']) {
     assert.ok(html.includes(attendu), `manque ${attendu}`);
   }
   for (const interdit of ["Coup d'envoi", 'undefined', 'null', 'NaN']) assert.ok(!html.includes(interdit), `contient ${interdit}`);
@@ -35,4 +35,36 @@ test('renderTirage annonce le but', () => {
   assert.ok(html.includes('BUT !'));
   assert.ok(html.includes(r.produits[0].nom));
   assert.ok(html.includes('1,5 L'));
+});
+
+test('la tribune (photos du club-house) se place entre « À manger » et « À boire »', () => {
+  const html = renderCarte(depart(), { base: 'https://x/' });
+  assert.equal(html.split('class="tribune"').length - 1, 1);
+  const tribune = html.indexOf('class="tribune"');
+  assert.ok(tribune > html.indexOf('id="r-apero"'));
+  assert.ok(tribune < html.indexOf('id="r-bieres-pression"'));
+  const bloc = html.slice(tribune, html.indexOf('</section>', tribune));
+  assert.ok(bloc.includes('https://x/photos/club-ping-pong.webp'));
+  assert.ok((bloc.match(/<img /g) || []).length >= 8);
+  assert.ok(!bloc.includes('loading="eager"'));
+  for (const alt of bloc.match(/alt="[^"]*"/g)) assert.notEqual(alt, 'alt=""');
+});
+
+test('la tribune va à la fin quand la carte n\'a qu\'un seul groupe', () => {
+  const carte = construireCarte(parseCSV('rubrique,nom,prix\nFritures,Frites,4\n'), []);
+  const html = renderCarte(carte, { base: '' });
+  assert.ok(html.indexOf('class="tribune"') > html.indexOf('id="r-fritures"'));
+  assert.ok(html.indexOf('class="tribune"') < html.indexOf('class="final'));
+});
+
+test('« À vous de jouer » est posé sur la photo de l\'ambiance', () => {
+  const html = renderCarte(depart(), { base: 'https://x/' });
+  const fin = html.slice(html.indexOf('class="final'));
+  assert.ok(fin.includes('https://x/photos/club-ambiance.webp'));
+  assert.ok(fin.includes('À vous de jouer'));
+});
+
+test('les photos verticales sont cadrées sur le sujet dans les bandeaux', () => {
+  const carte = construireCarte(parseCSV('rubrique,nom,prix\nApéro,Chips,2\n'), parseCSV('rubrique,nom match,groupe,note,photo\nApéro,L\'échauffement,,,apero-planche-table\n'));
+  assert.match(renderCarte(carte, { base: '' }), /apero-planche-table\.jpg"[^>]*style="object-position:\s*50% 6\d%"/);
 });
