@@ -97,7 +97,7 @@ function renderRubriquesEtTribune(rubriques, base) {
  */
 export function renderCarte(carte, { base }) {
   return `<div class="a18">`
-    + `<header class="hero">${photo(base, 'padel-revers', 'bg', 'eager')}`
+    + `<header class="hero">${photo(base, 'club-ambiance', 'bg', 'eager', 'Le club-house d\'Arena 18')}`
     + `<div class="bar"><img class="logo" src="${echapper(base)}photos/logo-a18.png" alt="Arena 18"><span>Feuille de match</span></div>`
     + `<h2 class="match"><span class="t1">ARENA 18</span><span class="vs" aria-hidden="true">VS</span><span class="t2">TA FAIM</span></h2></header>`
     + `<section class="game">${photo(base, 'haches-lanceuse', 'ph')}<div class="in">`
@@ -106,7 +106,7 @@ export function renderCarte(carte, { base }) {
     + `<div class="draw" aria-live="polite" data-draw></div></div></section>`
     + renderNav(carte.rubriques)
     + renderRubriquesEtTribune(carte.rubriques, base)
-    + `<footer class="final">${photo(base, 'club-ambiance', 'bg')}<div class="in"><b>À vous de jouer</b><span>Commande et paiement au bar</span></div></footer>`
+    + `<footer class="final">${photo(base, 'padel-revers', 'bg')}<div class="in"><b>À vous de jouer</b><span>Commande et paiement au bar</span></div></footer>`
     + `</div>`;
 }
 

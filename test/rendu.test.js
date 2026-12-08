@@ -57,10 +57,17 @@ test('la tribune va à la fin quand la carte n\'a qu\'un seul groupe', () => {
   assert.ok(html.indexOf('class="tribune"') < html.indexOf('class="final'));
 });
 
-test('« À vous de jouer » est posé sur la photo de l\'ambiance', () => {
+test('le haut de carte montre le club-house en vue d\'ensemble', () => {
+  const html = renderCarte(depart(), { base: 'https://x/' });
+  const haut = html.slice(html.indexOf('class="hero'), html.indexOf('</header>'));
+  assert.ok(haut.includes('https://x/photos/club-ambiance.webp'));
+  assert.ok(!haut.includes('padel-revers'));
+});
+
+test('« À vous de jouer » est posé sur la photo de padel', () => {
   const html = renderCarte(depart(), { base: 'https://x/' });
   const fin = html.slice(html.indexOf('class="final'));
-  assert.ok(fin.includes('https://x/photos/club-ambiance.webp'));
+  assert.ok(fin.includes('https://x/photos/padel-revers.webp'));
   assert.ok(fin.includes('À vous de jouer'));
 });
 

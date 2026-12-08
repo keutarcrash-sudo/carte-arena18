@@ -11,6 +11,7 @@ export const CADRAGE = {
   'vins-discussion': '50% 30%',
   'club-ping-pong': '50% 35%',
   'club-ambiance': '50% 45%',
+  'padel-revers': '50% 28%',
 };
 
 /** Ordre d'affichage de la tribune ; « alt » décrit la photo pour les personnes malvoyantes. */
