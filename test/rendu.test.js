@@ -151,6 +151,14 @@ test('la carte prépare une fenêtre de tirage vide, sans case de résultat dans
   assert.ok(html.includes('Laissez la hache choisir une boisson'));
 });
 
+test('haut de carte : grand logo clair sur fond transparent, plus de pastille « Club-house »', () => {
+  const html = renderCarte(depart(), { base: 'https://x/' });
+  const hero = html.slice(html.indexOf('<header class="hero">'), html.indexOf('</header>'));
+  assert.match(hero, /<img class="logo" src="https:\/\/x\/photos\/logo-a18-blanc\.png" alt="Arena 18"/);
+  assert.ok(!hero.includes('class="pastille"'));
+  assert.ok(!hero.includes('Club-house'));
+});
+
 test('le haut de carte montre le club-house en vue d\'ensemble', () => {
   const html = renderCarte(depart(), { base: 'https://x/' });
   const haut = html.slice(html.indexOf('class="hero'), html.indexOf('</header>'));

@@ -4,13 +4,14 @@ import sharp from 'sharp';
 import { copyFile, readdir, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const LOGO = 'logo-a18.png';
+// Les logos (logo-*.png) gardent leur transparence : copiés tels quels.
+const LOGO = /^logo-.*\.png$/i;
 const PHOTO = /\.(jpe?g|png|webp)$/i;
 
 export async function preparerPhotos(source, destination) {
   await mkdir(destination, { recursive: true });
   for (const f of await readdir(source)) {
-    if (f === LOGO) { await copyFile(join(source, f), join(destination, f)); continue; }
+    if (LOGO.test(f)) { await copyFile(join(source, f), join(destination, f)); continue; }
     if (!PHOTO.test(f)) continue;
     const nom = f.replace(PHOTO, '');
     const image = () => sharp(join(source, f)).rotate().resize({ width: 1200, withoutEnlargement: true });

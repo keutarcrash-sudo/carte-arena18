@@ -96,7 +96,7 @@ export function renderCarte(carte, { base, ouverte } = { base: '' }) {
   const id = rubriques.some((r) => r.id === ouverte) ? ouverte : rubriques[0]?.id;
   return `<div class="a18">`
     + `<header class="hero">${photo(base, 'club-ambiance', 'bg', 'eager', 'Le club-house d\'Arena 18')}`
-    + `<div class="top"><img class="logo" src="${echapper(base)}photos/logo-a18.png" alt="Arena 18"><span class="pastille">Club-house</span></div>`
+    + `<div class="top"><img class="logo" src="${echapper(base)}photos/logo-a18-blanc.png" alt="Arena 18"></div>`
     + `<div class="t"><span class="kick">Arena 18 · Caudan</span><h1><span class="tt">La carte<i class="spk">${ETINCELLE}</i><i class="str">${ETOILE}</i></span></h1>`
     + `<p>À boire, à grignoter, à partager entre deux parties.</p></div></header><div class="damier" aria-hidden="true"></div>`
     + renderOnglets(rubriques, id)
