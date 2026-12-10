@@ -106,25 +106,70 @@ test('lien vers une rubrique inconnue : première rubrique, haut de la carte', a
   await ctx.close();
 });
 
-test('hache : ouvre l\'onglet du produit tiré, surligne sa ligne, deux noms différents de suite', async () => {
+const BOISSONS = ['bieres-pression', 'bieres-bouteille', 'vins-cocktails', 'softs-cafes'];
+/** Clique sur « Lancer la hache » et décrit la fenêtre. */
+const lancerHache = (page, bouton = '[data-axe]') => dansCarte(page, (r, b) => {
+  r.querySelector(b).click();
+  const d = r.querySelector('dialog[data-tirage]');
+  const nom = d.querySelector('h3')?.textContent;
+  const ligne = [...r.querySelectorAll('[data-produit]')].find((l) => l.querySelector('b')?.textContent.startsWith(nom));
+  return { ouverte: d.open, nom, texte: d.textContent, rubrique: ligne?.closest('section').dataset.rubrique,
+    focus: r.activeElement?.textContent, y: window.scrollY };
+}, bouton);
+
+test('hache : une fenêtre s\'ouvre sur une boisson, la page ne bouge pas', async () => {
+  const { page, ctx, erreurs } = await ouvrir(essai());
+  await page.evaluate(() => window.scrollTo(0, 300));
+  const y = await page.evaluate(() => window.scrollY);
+  const t = await lancerHache(page);
+  assert.ok(t.ouverte);
+  assert.ok(BOISSONS.includes(t.rubrique), `${t.nom} est dans ${t.rubrique}`);
+  assert.match(t.texte, /€/);
+  await page.waitForTimeout(1600);
+  assert.equal(await page.evaluate(() => window.scrollY), y);
+  assert.deepEqual(await visibles(page), ['r-pizzas']);
+  assert.ok(await page.locator('#la-carte dialog .res').isVisible());
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('hache : « Relancer » tire une autre boisson, la fenêtre reste ouverte', async () => {
   const { page, ctx } = await ouvrir(essai());
-  const lancer = () => dansCarte(page, (r) => {
-    r.querySelector('[data-axe]').click();
-    const nom = r.querySelector('.draw b').textContent;
-    const ligne = r.querySelector('.vu');
-    const section = ligne?.closest('section');
-    return { texte: r.querySelector('.draw').textContent, nom, ligne: ligne?.querySelector('b').textContent,
-      ouverte: section && getComputedStyle(section).display !== 'none', vus: r.querySelectorAll('.vu').length };
-  });
-  const t1 = await lancer();
-  assert.match(t1.texte, /Pour vous/);
-  assert.match(t1.texte, /€/);
-  assert.ok(t1.ligne.startsWith(t1.nom), `${t1.ligne} / ${t1.nom}`);
-  assert.ok(t1.ouverte);
-  assert.equal(t1.vus, 1);
-  const t2 = await lancer();
+  const t1 = await lancerHache(page);
+  const t2 = await lancerHache(page, 'dialog [data-relancer]');
+  assert.ok(t2.ouverte);
   assert.notEqual(t2.nom, t1.nom);
-  assert.equal(t2.vus, 1);
+  assert.ok(BOISSONS.includes(t2.rubrique));
+  assert.equal(t2.focus, 'Relancer');
+  await ctx.close();
+});
+
+test('hache : « Voir dans la carte » ferme la fenêtre et ouvre l\'onglet de la boisson', async () => {
+  const { page, ctx } = await ouvrir(essai());
+  const t = await lancerHache(page);
+  await dansCarte(page, (r) => r.querySelector('dialog [data-voir]').click());
+  const etat = await dansCarte(page, (r) => ({ ouverte: r.querySelector('dialog').open, vus: [...r.querySelectorAll('.vu b')].map((b) => b.textContent) }));
+  assert.equal(etat.ouverte, false);
+  assert.deepEqual(await visibles(page), [`r-${t.rubrique}`]);
+  assert.equal(etat.vus.length, 1);
+  assert.ok(etat.vus[0].startsWith(t.nom));
+  await ctx.close();
+});
+
+test('hache : la croix, Échap et le fond sombre ferment la fenêtre, le focus revient au bouton', async () => {
+  const { page, ctx } = await ouvrir(essai());
+  const ouverte = () => dansCarte(page, (r) => r.querySelector('dialog').open);
+  await lancerHache(page);
+  await dansCarte(page, (r) => r.querySelector('dialog [data-fermer]').click());
+  assert.equal(await ouverte(), false);
+  // L'évènement « close » arrive juste après la fermeture : on attend que le focus soit revenu.
+  await page.waitForFunction(() => document.querySelector('#la-carte').shadowRoot.activeElement?.hasAttribute('data-axe'), null, { timeout: 2000 });
+  await lancerHache(page);
+  await page.keyboard.press('Escape');
+  assert.equal(await ouverte(), false);
+  await lancerHache(page);
+  await page.mouse.click(8, 8);
+  assert.equal(await ouverte(), false);
   await ctx.close();
 });
 
@@ -143,19 +188,21 @@ test('nom très long : toujours pas de défilement horizontal', async () => {
   await ctx.close();
 });
 
-test('nom très long tiré par la hache : le prix reste visible', async () => {
+test('nom très long tiré par la hache : le prix reste visible dans la fenêtre', async () => {
   const { page, ctx } = await ouvrir(essai({ produits: '/csv/produits-long.csv' }));
   const r = await dansCarte(page, (racine) => {
     for (let i = 0; i < 2000; i++) {
       racine.querySelector('[data-axe]').click();
-      if (racine.querySelector('.draw b').textContent.startsWith('Supercali')) break;
+      if (racine.querySelector('dialog h3').textContent.startsWith('Supercali')) break;
     }
-    const pp = racine.querySelector('.draw .pp').getBoundingClientRect();
-    const draw = racine.querySelector('.draw').getBoundingClientRect();
-    return { nom: racine.querySelector('.draw b').textContent, prixDroite: pp.right, cadreDroite: draw.right };
+    const d = racine.querySelector('dialog').getBoundingClientRect();
+    const prix = racine.querySelector('dialog .prix').getBoundingClientRect();
+    const h3 = racine.querySelector('dialog h3').getBoundingClientRect();
+    return { nom: racine.querySelector('dialog h3').textContent, d: [d.left, d.right], prix: [prix.left, prix.right], h3: [h3.left, h3.right], vw: innerWidth };
   });
   assert.match(r.nom, /^Supercali/);
-  assert.ok(r.prixDroite <= r.cadreDroite, `prix à ${r.prixDroite}px, cadre à ${r.cadreDroite}px`);
+  for (const [g, dr] of [r.prix, r.h3]) assert.ok(g >= r.d[0] && dr <= r.d[1], JSON.stringify(r));
+  assert.ok(r.d[1] <= r.vw);
   await ctx.close();
 });
 
@@ -207,8 +254,12 @@ test('ordinateur 1440 : produits sur deux colonnes, pas de défilement horizonta
 
 test('mouvement réduit : plus d\'animation', async () => {
   const { page, ctx } = await ouvrir(essai(), { reducedMotion: 'reduce' });
-  const nom = await dansCarte(page, (r) => { r.querySelector('[data-axe]').click(); return getComputedStyle(r.querySelector('.draw')).animationName; });
-  assert.equal(nom, 'none');
+  const r = await dansCarte(page, (racine) => {
+    racine.querySelector('[data-axe]').click();
+    const d = racine.querySelector('dialog');
+    return { vol: getComputedStyle(d.querySelector('.vol')).animationName, res: getComputedStyle(d.querySelector('.res')).opacity };
+  });
+  assert.deepEqual(r, { vol: 'none', res: '1' });
   await ctx.close();
 });
 

@@ -116,3 +116,28 @@ test('ordinateur 1366 : le reste de la page garde ses styles, pas d\'erreur', as
   assert.deepEqual(erreurs, []);
   await ctx.close();
 });
+
+test('mobile 390 : la fenêtre de la hache passe devant l\'en-tête et la barre « Réserver » du site', async (t) => {
+  if (!joignable) return t.skip('arena18.fr ne répond pas');
+  const { page, ctx, erreurs } = await ouvrirSite(390, 844);
+  await injecter(page);
+  await carte(page, (r) => r.querySelector('.hache').scrollIntoView({ block: 'center' }));
+  const y = await page.evaluate(() => scrollY);
+  await carte(page, (r) => r.querySelector('[data-axe]').click());
+  await page.waitForTimeout(1700);
+  const r = await page.evaluate(() => {
+    const ombre = document.querySelector('#la-carte').shadowRoot;
+    const d = ombre.querySelector('dialog').getBoundingClientRect();
+    // Ce qu'on touche au centre de la fenêtre, et tout en haut / tout en bas de l'écran (le fond sombre).
+    const touche = (x, yy) => { const e = document.elementFromPoint(x, yy); return e?.id === 'la-carte' ? ombre.elementFromPoint(x, yy)?.tagName : e?.tagName; };
+    return { centre: ombre.elementFromPoint(d.left + d.width / 2, d.top + 20)?.closest('dialog') !== null,
+      haut: touche(5, 5), bas: touche(5, innerHeight - 5), y: scrollY };
+  });
+  assert.ok(r.centre);
+  assert.equal(r.haut, 'DIALOG');
+  assert.equal(r.bas, 'DIALOG');
+  assert.equal(r.y, y);
+  await page.screenshot({ path: `${CAPTURES}club-house-hache.png` });
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});

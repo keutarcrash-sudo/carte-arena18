@@ -1,4 +1,4 @@
-import { tirer } from './hache.js';
+import { tirerBoisson } from './hache.js';
 import { renderTirage } from './rendu.js';
 
 const mouvementReduit = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -119,18 +119,45 @@ export function brancher(racine, carte, { decalageHaut }) {
   if (!a18 || !racine.querySelector('.onglets')) return () => {};
   a18.style.setProperty('--haut', `${decalageHaut}px`);
 
+  // La hache : une fenêtre par-dessus la carte, la page ne bouge pas.
+  const fenetre = racine.querySelector('dialog[data-tirage]');
+  const boutonHache = racine.querySelector('[data-axe]');
   let dernier = null;
+  let tire = null;
+  const lancer = () => {
+    const t = tirerBoisson(carte, dernier);
+    if (!t || !fenetre) return false;
+    dernier = t.produit.nom;
+    tire = t;
+    fenetre.innerHTML = renderTirage(t); // nouveau dessin = l'animation repart de zéro
+    if (!fenetre.open) {
+      if (typeof fenetre.showModal === 'function') fenetre.showModal(); else fenetre.setAttribute('open', '');
+    }
+    return true;
+  };
+  const fermer = () => {
+    if (typeof fenetre.close === 'function') fenetre.close(); else fenetre.removeAttribute('open');
+  };
+  const surFermeture = () => boutonHache?.focus();
+  fenetre?.addEventListener('close', surFermeture);
+
   const surClic = (e) => {
-    const hache = e.target.closest?.('[data-axe]');
-    if (hache) {
-      const t = tirer(carte, dernier);
-      if (!t) return;
-      dernier = t.produit.nom;
-      const draw = racine.querySelector('[data-draw]');
-      draw.innerHTML = renderTirage(t);
-      relancer(draw, 'on');
-      relancer(hache, 'go');
-      ouvrir(racine, t.rubrique.id);
+    if (e.target === fenetre) {
+      // Un clic sur le fond sombre (en dehors de la fenêtre) la ferme.
+      const b = fenetre.getBoundingClientRect();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) fermer();
+      return;
+    }
+    if (e.target.closest?.('[data-axe]')) { relancer(boutonHache, 'go'); lancer(); return; }
+    if (e.target.closest?.('[data-relancer]')) { if (lancer()) fenetre.querySelector('[data-relancer]')?.focus(); return; }
+    if (e.target.closest?.('[data-fermer]')) { fermer(); return; }
+    if (e.target.closest?.('[data-voir]')) {
+      fenetre.removeEventListener('close', surFermeture);
+      fermer();
+      fenetre.addEventListener('close', surFermeture);
+      const t = tire;
+      if (!t || !ouvrir(racine, t.rubrique.id)) return;
+      noter(t.rubrique.id);
       for (const v of racine.querySelectorAll('.vu')) v.classList.remove('vu');
       const ligne = racine.querySelector(`[data-produit="${CSS.escape(`${t.rubrique.id}:${t.rubrique.produits.indexOf(t.produit)}`)}"]`);
       if (ligne) {
@@ -158,5 +185,9 @@ export function brancher(racine, carte, { decalageHaut }) {
     }
   };
   racine.addEventListener('click', surClic);
-  return () => racine.removeEventListener('click', surClic);
+  return () => {
+    racine.removeEventListener('click', surClic);
+    fenetre?.removeEventListener('close', surFermeture);
+    if (fenetre?.open) fermer();
+  };
 }

@@ -121,14 +121,34 @@ test('echapper neutralise le HTML saisi dans le Sheet', () => {
   assert.ok(renderCarte(carte, { base: '' }).includes('&lt;b&gt;Fish &amp; &quot;chips&quot;&lt;/b&gt;'));
 });
 
-test('renderTirage propose le produit, sans mot foot', () => {
+test('renderTirage : la hache plantée, la boisson, son prix et les deux boutons', () => {
   const carte = depart();
   const r = carte.rubriques.find((x) => x.id === 'bieres-pression');
   const html = renderTirage({ rubrique: r, produit: r.produits[0], prix: r.produits[0].prix[3] });
-  assert.ok(html.includes('Pour vous'));
-  assert.ok(html.includes(r.produits[0].nom));
-  assert.ok(html.includes('1,5 L'));
-  assert.doesNotMatch(html, /\bBUT\b|Prolongations/);
+  assert.match(html, /<svg class="scene"[^>]*aria-hidden="true"/);
+  assert.match(html, /<h3 id="tirage-titre">[^<]*<\/h3>/);
+  assert.ok(html.includes(`>${echapper(r.produits[0].nom)}</h3>`));
+  assert.ok(html.includes(`${echapper(r.nom)} · 1,5 L`));
+  assert.match(html, /class="prix num">[^<]*€/);
+  assert.match(html, /<button type="button" data-relancer>Relancer<\/button>/);
+  assert.match(html, /<button type="button" data-voir>Voir dans la carte<\/button>/);
+  assert.match(html, /<button type="button" class="fermer" data-fermer aria-label="Fermer">/);
+  assert.doesNotMatch(html, /\bBUT\b|Prolongations|Pour vous/);
+});
+
+test('renderTirage échappe le nom venu du Sheet', () => {
+  const carte = carteDe('rubrique,nom,prix\nBières,"<i>Pils</i>",4\n');
+  const r = carte.rubriques[0];
+  const html = renderTirage({ rubrique: r, produit: r.produits[0], prix: r.produits[0].prix[0] });
+  assert.ok(html.includes('&lt;i&gt;Pils&lt;/i&gt;'));
+  assert.ok(!html.includes('<i>Pils'));
+});
+
+test('la carte prépare une fenêtre de tirage vide, sans case de résultat dans la page', () => {
+  const html = renderCarte(depart(), { base: '' });
+  assert.match(html, /<dialog class="tirage" aria-labelledby="tirage-titre" data-tirage><\/dialog>/);
+  assert.ok(!html.includes('data-draw'));
+  assert.ok(html.includes('Laissez la hache choisir une boisson'));
 });
 
 test('le haut de carte montre le club-house en vue d\'ensemble', () => {

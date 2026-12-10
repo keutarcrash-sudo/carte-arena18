@@ -1,6 +1,7 @@
 import { formaterPrix } from './donnees.js';
 import { CADRAGE, GALERIE } from './photos-club.js';
 import { signature } from './signatures.js';
+import { SCENE_HACHE } from './scene-hache.js';
 
 /** Rend inoffensif un texte saisi dans le Sheet avant de le mettre dans le HTML. */
 export function echapper(texte) {
@@ -99,17 +100,21 @@ export function renderCarte(carte, { base, ouverte } = { base: '' }) {
     + `<div class="t"><span class="kick">Arena 18 · Caudan</span><h1><span class="tt">La carte<i class="spk">${ETINCELLE}</i><i class="str">${ETOILE}</i></span></h1>`
     + `<p>À boire, à grignoter, à partager entre deux parties.</p></div></header><div class="damier" aria-hidden="true"></div>`
     + renderOnglets(rubriques, id)
-    + `<div class="hache"><div class="hq"><b>Pas d'idée ?</b><small>Laissez la hache choisir pour vous.</small></div>`
-    + `<button type="button" data-axe>Lancer la hache</button><div class="draw" aria-live="polite" data-draw></div></div>`
+    + `<div class="hache"><div class="hq"><b>Pas d'idée ?</b><small>Laissez la hache choisir une boisson.</small></div>`
+    + `<button type="button" data-axe aria-haspopup="dialog">Lancer la hache</button></div>`
+    + `<dialog class="tirage" aria-labelledby="tirage-titre" data-tirage></dialog>`
     + `<div class="rubriques">${rubriques.map((r, i) => renderRubrique(r, i, base, id)).join('')}</div>`
     + renderClub(base)
     + `<footer class="fin">${photo(base, 'padel-revers', 'bg')}<div class="ft"><b>À vous de jouer</b><small>Commande et paiement au bar</small></div></footer>`
     + `</div>`;
 }
 
-/** Contenu de la case de résultat de la hache. */
+/** Contenu de la fenêtre de la hache : l'animation, puis la boisson tirée et ses deux boutons. */
 export function renderTirage(t) {
-  const detail = [t.prix.format, t.produit.description || t.rubrique.nom].filter(Boolean).map(echapper).join(' · ');
-  return `<span class="pv">Pour vous</span><span class="pn"><b>${echapper(t.produit.nom)}</b><small>${detail}</small></span>`
-    + `<span class="pp num">${prixTexte(t.prix.centimes)}</span>`;
+  const detail = [t.rubrique.nom, t.prix.format].filter(Boolean).map(echapper).join(' · ');
+  return `<button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>`
+    + `<span class="kick">Pas d'idée ? La hache choisit</span>${SCENE_HACHE}`
+    + `<div class="res"><span class="kick">Ce sera</span><h3 id="tirage-titre">${echapper(t.produit.nom)}</h3>`
+    + `<p>${detail}</p><span class="prix num">${prixTexte(t.prix.centimes)}</span></div>`
+    + `<div class="actions"><button type="button" data-relancer>Relancer</button><button type="button" data-voir>Voir dans la carte</button></div>`;
 }

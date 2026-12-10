@@ -85,7 +85,9 @@ Mettez simplement le format dans `formats` (par exemple `33 cl`) : il s'afficher
 Si une photo est introuvable (faute dans le nom), la carte ne casse pas : la photo n'apparaît simplement pas.
 
 ## « Lancer la hache »
-Le bouton tire au sort un produit de toute la carte (avec un de ses formats), ouvre sa rubrique et surligne sa ligne. Il n'y a rien à régler : un produit caché (`visible` = `non`) ne sort jamais.
+Le bouton ouvre une petite fenêtre par-dessus la carte : une hache vient se planter dans une rondelle de tronc, puis une **boisson** tirée au sort s'affiche (nom, rubrique, format, prix). « Relancer » tire une autre boisson, « Voir dans la carte » ferme la fenêtre et ouvre l'onglet de la boisson, sa ligne surlignée.
+
+La hache ne tire que dans les rubriques dont le `groupe` est **À boire** (majuscules et accents sans importance). Si aucune rubrique n'a ce groupe, elle tire dans toute la carte. Un produit caché (`visible` = `non`) ou sans prix ne sort jamais. Sur un téléphone réglé pour « réduire les animations », la boisson s'affiche directement.
 
 ## Si quelque chose ne va pas
 

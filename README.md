@@ -22,7 +22,7 @@ Google Sheet (CSV publiés) ──► carte.js (dans la page, Shadow DOM) ◄─
 | `src/donnees.js` | Lignes du Sheet → carte. Les lignes fautives sont ignorées avec un `console.warn`. |
 | `src/sources.js` | Ordre de chargement : mémoire du téléphone (`localStorage`), puis `secours.json`, puis le Sheet (4 s au plus). |
 | `src/rendu.js`, `src/styles.css` | HTML et CSS de la carte. |
-| `src/hache.js` | Le tirage « Lance la hache ». |
+| `src/hache.js`, `src/scene-hache.js` | Le tirage « Lancer la hache » (boissons du groupe « À boire ») et le dessin animé de la hache plantée dans le tronc (fenêtre `<dialog>`). |
 | `src/montage.js`, `src/interactions.js`, `src/index.js` | Shadow DOM, polices déclarées dans la page, barre collante, onglet actif, liens `#la-carte-<rubrique>`. |
 | `src/config.js` | Adresses du Sheet publié, et décalage de l'en-tête du site. |
 | `scripts/build.mjs` | esbuild (IIFE, es2019), polices Montserrat (WOFF2), photos (`photos-source/` → webp + jpg, 1200 px max). |

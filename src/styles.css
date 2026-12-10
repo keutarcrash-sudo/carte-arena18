@@ -52,14 +52,38 @@
 [data-axe]{flex:none;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:var(--ink);color:#fff;border-radius:999px;padding:11px 15px}
 [data-axe].go{animation:lancer .5s ease-out}
 @keyframes lancer{30%{transform:rotate(-6deg) scale(1.04)}60%{transform:rotate(4deg)}}
-.draw{flex:1 1 100%;display:none;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--cyan-l)}
-.draw.on{display:grid;animation:apparaitre .35s ease-out}
-@keyframes apparaitre{from{opacity:0;transform:translateY(-4px)}}
-.pv{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan-d)}
-.pn{min-width:0}
-.pn b{display:block;font-weight:800;overflow-wrap:anywhere}
-.pn small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.pp{font-weight:900;white-space:nowrap}
+
+/* ---------- la fenêtre de la hache (au-dessus de tout, la page ne bouge pas) ---------- */
+.tirage{width:min(360px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:18px 18px 20px;
+  border:0;border-radius:22px;background:#fff;color:var(--ink);text-align:center;box-shadow:6px 6px 0 var(--cyan);overflow:hidden}
+.tirage[open]{animation:pop .3s cubic-bezier(.2,1.4,.4,1) both}
+.tirage::backdrop{background:rgba(23,23,23,.62);animation:fondu .2s ease-out both}
+@keyframes fondu{from{opacity:0}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@media (max-height:620px){.tirage{overflow-y:auto}}
+.tirage .kick{color:var(--cyan-d);padding:0 30px}
+.fermer{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:800;line-height:1}
+.scene{display:block;width:100%;max-width:250px;aspect-ratio:1;height:auto;margin:6px auto 0;overflow:visible}
+.vol{animation:vol .72s cubic-bezier(.35,.05,.7,1) both}
+@keyframes vol{from{transform:translate(-411px,52px) rotate(-870deg) scale(1.35)}}
+.plante{animation:vibre .35s .72s ease-out both}
+@keyframes vibre{25%{transform:rotate(5deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(1.5deg)}}
+.tronc{transform-origin:150px 150px;animation:choc .3s .72s ease-out both}
+@keyframes choc{20%{transform:translate(7px,-4px) scale(.985)}45%{transform:translate(-5px,3px)}70%{transform:translate(3px,-1px)}}
+.fente{animation:cache .72s both}
+@keyframes cache{0%,99.9%{opacity:0}}
+.onde{transform-origin:150px 150px;opacity:0;animation:onde .5s .72s ease-out both}
+@keyframes onde{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.5)}}
+.copeau{opacity:0;animation:copeau .6s .72s cubic-bezier(.2,.7,.4,1) both}
+@keyframes copeau{0%{opacity:1;transform:translate(150px,150px) rotate(0)}100%{opacity:0;transform:translate(calc(150px + var(--x)),calc(150px + var(--y))) rotate(var(--r))}}
+.res{animation:monte .4s 1s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+.res h3{display:flex;align-items:center;justify-content:center;min-height:2.1em;font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-top:6px;overflow-wrap:anywhere}
+.res p{font-size:13px;color:var(--muted);font-weight:600;margin-top:6px;overflow-wrap:anywhere}
+.res .prix{display:inline-block;margin-top:10px;font-weight:900;font-size:18px;background:var(--cyan);padding:6px 14px;border-radius:999px;white-space:nowrap}
+.actions{display:flex;gap:10px;margin-top:16px;animation:monte .4s 1.15s both}
+.actions button{flex:1;min-width:0;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:13px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.actions [data-voir]{background:var(--ink);color:#fff}
 
 /* ---------- une rubrique ---------- */
 section[data-rubrique]{padding:16px 16px 4px}

@@ -20,3 +20,15 @@ export function tirer(carte, dernierNom, aleatoire = Math.random) {
   const { rubrique, produit, prix } = pioche(autres.length > 0 ? autres : candidats);
   return { rubrique, produit, prix: pioche(prix) };
 }
+
+const simplifier = (texte) => String(texte ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+
+/**
+ * La hache du club-house : ne tire que des boissons (rubriques du groupe « À boire » du Sheet).
+ * S'il n'y a aucune boisson, elle tire dans toute la carte plutôt que de ne rien proposer.
+ */
+export function tirerBoisson(carte, dernierNom, aleatoire = Math.random) {
+  const boissons = (carte?.rubriques ?? []).filter((r) => simplifier(r.groupe) === 'a boire');
+  const t = tirer({ rubriques: boissons }, dernierNom, aleatoire);
+  return t ?? tirer(carte, dernierNom, aleatoire);
+}
