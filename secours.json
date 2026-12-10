@@ -1,5 +1,5 @@
 {
- "genereLe": "2026-12-10T17:16:55.971Z",
+ "genereLe": "2026-12-10T17:19:45.140Z",
  "carte": {
   "rubriques": [
    {
@@ -8,7 +8,7 @@
     "nomMatch": "Les titulaires",
     "groupe": "À manger",
     "note": "Pizzas by Augusto. À partager… ou pas.",
-    "photo": "club-copains-table",
+    "photo": "bar-salle-terrasse",
     "hommeDuMatch": {
      "nom": "Montagnarde",
      "description": "Crème fraîche, raclette, jambon cru, champignons, mozzarella et basilic",
@@ -130,7 +130,7 @@
     "nomMatch": "Le banc",
     "groupe": "À manger",
     "note": "Servies avec des frites.",
-    "photo": "club-pinte",
+    "photo": "club-copains-table",
     "hommeDuMatch": null,
     "produits": [
      {
@@ -198,20 +198,7 @@
     "groupe": "À manger",
     "note": "À partager, avant ou après la partie.",
     "photo": "apero-planche-table",
-    "hommeDuMatch": {
-     "nom": "Planche mixte XL",
-     "description": "Charcuteries et fromages",
-     "tag": "",
-     "photo": "apero-planche-service",
-     "numero": 2,
-     "prix": [
-      {
-       "format": "",
-       "libelle": "",
-       "centimes": 1490
-      }
-     ]
-    },
+    "hommeDuMatch": null,
     "produits": [
      {
       "nom": "Planche mixte L",
@@ -276,37 +263,9 @@
     "nom": "Bières pression",
     "nomMatch": "3e mi-temps",
     "groupe": "À boire",
-    "note": "Du 25 cl au pichet de 1,5 L.",
+    "note": "De l'échauffement en 25 cl aux prolongations en 1,5 L.",
     "photo": "pression-pichet",
-    "hommeDuMatch": {
-     "nom": "Blanche Hermine",
-     "description": "",
-     "tag": "",
-     "photo": "pression-blanche-hermine",
-     "numero": 2,
-     "prix": [
-      {
-       "format": "25 cl",
-       "libelle": "Échauffement",
-       "centimes": 390
-      },
-      {
-       "format": "33 cl",
-       "libelle": "1re période",
-       "centimes": 510
-      },
-      {
-       "format": "50 cl",
-       "libelle": "Match",
-       "centimes": 750
-      },
-      {
-       "format": "1,5 L",
-       "libelle": "Prolongations",
-       "centimes": 2200
-      }
-     ]
-    },
+    "hommeDuMatch": null,
     "produits": [
      {
       "nom": "Lancelot Pils",
