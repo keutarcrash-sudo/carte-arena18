@@ -40,8 +40,10 @@ function demarrer() {
 
   const afficher = (carte) => {
     const y = window.scrollY;
+    // L'onglet ouvert reste ouvert quand la carte fraîche remplace l'ancienne.
+    const ouverte = racine.querySelector('section[data-rubrique]:not([hidden])')?.dataset.rubrique;
     debrancher();
-    remplacer(racine, renderCarte(carte, { base }));
+    remplacer(racine, renderCarte(carte, { base, ouverte }));
     const haut = decalageHaut();
     debrancher = brancher(racine, carte, { decalageHaut: haut });
     if (premierRendu) {

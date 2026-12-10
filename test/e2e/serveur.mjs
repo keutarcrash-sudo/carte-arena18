@@ -21,7 +21,7 @@ async function csv(nom) {
   if (nom === 'produits') return lireDonnees('produits.csv');
   if (nom === 'rubriques') return lireDonnees('rubriques.csv');
   if (nom === 'produits-long') return (await lireDonnees('produits.csv')) + `Pizzas,${'Supercalifragilisticexpialidocious'.repeat(2).slice(0, 60)},Un nom à rallonge,"12,00",,,,,\n`;
-  if (nom === 'rubriques-photo-absente') return (await lireDonnees('rubriques.csv')).replace('bar-salle-terrasse', 'nexiste-pas');
+  if (nom === 'rubriques-photo-absente') return (await lireDonnees('rubriques.csv')).replace('club-copains-table', 'nexiste-pas');
   return null;
 }
 

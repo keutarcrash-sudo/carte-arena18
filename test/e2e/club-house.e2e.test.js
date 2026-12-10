@@ -59,18 +59,20 @@ const injecter = (page) => page.evaluate((faux) => {
 
 const carte = (page, fn) => page.evaluate((f) => new Function('r', `return (${f})(r)`)(document.querySelector('#la-carte').shadowRoot), fn.toString());
 
-test('mobile 390 : barre collée sous l\'en-tête du site, bas de carte pas caché par « Réserver »', async (t) => {
+test('mobile 390 : onglets collés sous l\'en-tête du site, bas de carte pas caché par « Réserver »', async (t) => {
   if (!joignable) return t.skip('arena18.fr ne répond pas');
   const { page, ctx, erreurs } = await ouvrirSite(390, 844);
   await injecter(page);
-  await carte(page, (r) => r.querySelector('a[data-cible="bieres-pression"]').click());
+  await carte(page, (r) => r.querySelector('button[data-groupe="À boire"]').click());
+  // On descend dans la rubrique : les onglets restent collés sous l'en-tête du site.
+  await page.evaluate(() => { const h = document.querySelector('#la-carte').getBoundingClientRect(); scrollBy(0, h.top + 900); });
   await page.waitForTimeout(1500);
   const { navHaut, enteteBas } = await page.evaluate(() => {
     const entete = document.querySelector('header').getBoundingClientRect();
-    const nav = document.querySelector('#la-carte').shadowRoot.querySelector('.nav').getBoundingClientRect();
+    const nav = document.querySelector('#la-carte').shadowRoot.querySelector('.onglets').getBoundingClientRect();
     return { navHaut: nav.top, enteteBas: entete.bottom };
   });
-  assert.ok(Math.abs(navHaut - enteteBas) <= 4, `nav à ${navHaut}px, en-tête finit à ${enteteBas}px`);
+  assert.ok(Math.abs(navHaut - enteteBas) <= 4, `onglets à ${navHaut}px, en-tête finit à ${enteteBas}px`);
   mkdirSync(CAPTURES, { recursive: true });
   await page.screenshot({ path: `${CAPTURES}club-house-mobile.png` });
 
@@ -78,7 +80,7 @@ test('mobile 390 : barre collée sous l\'en-tête du site, bas de carte pas cach
   await page.evaluate(() => { const h = document.querySelector('#la-carte').getBoundingClientRect(); scrollBy(0, h.bottom - innerHeight); });
   await page.waitForTimeout(800);
   const { finBas, barreHaut } = await page.evaluate(() => {
-    const fin = document.querySelector('#la-carte').shadowRoot.querySelector('.final').getBoundingClientRect();
+    const fin = document.querySelector('#la-carte').shadowRoot.querySelector('.fin').getBoundingClientRect();
     const barres = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).position === 'fixed'
       && /r[ée]server/i.test(e.textContent) && e.getBoundingClientRect().top < innerHeight && e.getBoundingClientRect().height > 0);
     return { finBas: fin.bottom, barreHaut: Math.min(innerHeight, ...barres.map((b) => b.getBoundingClientRect().top)) };

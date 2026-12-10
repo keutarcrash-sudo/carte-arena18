@@ -10,23 +10,53 @@ function relancer(el, classe) {
   el.classList.add(classe);
 }
 
-/** Position (dans la page) où amener une rubrique : sous le bandeau du site et la barre des rubriques. */
-function cibleY(racine, id, decalageHaut) {
-  const section = racine.getElementById(`r-${id}`);
-  if (!section) return null;
-  const nav = racine.querySelector('.nav');
-  return section.getBoundingClientRect().top + window.scrollY - decalageHaut - (nav?.offsetHeight ?? 0) + 1;
+/**
+ * Affiche une rubrique (et son groupe), cache les autres.
+ * @returns {boolean} false si la rubrique n'existe pas
+ */
+export function ouvrir(racine, id) {
+  const cible = racine.getElementById(`r-${id}`);
+  if (!cible) return false;
+  const groupe = cible.dataset.groupe;
+  for (const s of racine.querySelectorAll('section[data-rubrique]')) s.hidden = s !== cible;
+  for (const b of racine.querySelectorAll('button[data-groupe]')) b.setAttribute('aria-pressed', String(b.dataset.groupe === groupe));
+  for (const a of racine.querySelectorAll('.pastilles a[data-cible]')) {
+    const on = a.dataset.cible === id;
+    a.hidden = a.dataset.groupe !== groupe;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }
+  const pastille = racine.querySelector(`.pastilles a[data-cible="${CSS.escape(id)}"]`);
+  const nav = pastille?.parentElement;
+  if (nav) nav.scrollLeft = pastille.offsetLeft - (nav.clientWidth - pastille.offsetWidth) / 2;
+  return true;
+}
+
+/** Position (dans la page) où amener les onglets : juste sous le bandeau du site. */
+function cibleY(racine, decalageHaut) {
+  const onglets = racine.querySelector('.onglets');
+  if (!onglets) return null;
+  // Les onglets sont collants : on mesure leur place « au repos », celle de l'élément qui les précède.
+  const avant = onglets.previousElementSibling;
+  const top = avant ? avant.getBoundingClientRect().bottom : onglets.getBoundingClientRect().top;
+  return top + window.scrollY - decalageHaut;
 }
 
 let annulerCorrection = () => {};
 
 /**
- * Amène une rubrique sous la barre. Si la page bouge pendant le trajet (images du site chargées en
- * retard), la position est recorrigée à l'arrivée, sauf si la personne s'est mise à défiler elle-même.
+ * Ouvre une rubrique et amène les onglets en haut de l'écran. Si la page bouge pendant le trajet (images
+ * du site chargées en retard), la position est recorrigée à l'arrivée, sauf si la personne défile elle-même.
  */
 export function allerA(racine, id, decalageHaut, doux = false) {
-  const y = cibleY(racine, id, decalageHaut);
-  if (y === null) return false;
+  if (!ouvrir(racine, id)) return false;
+  defiler(racine, decalageHaut, doux);
+  return true;
+}
+
+function defiler(racine, decalageHaut, doux) {
+  const y = cibleY(racine, decalageHaut);
+  if (y === null) return;
   annulerCorrection();
   window.scrollTo({ top: Math.max(0, y), behavior: doux && !mouvementReduit() ? 'smooth' : 'auto' });
 
@@ -44,7 +74,7 @@ export function allerA(racine, id, decalageHaut, doux = false) {
   };
   for (const ev of ['wheel', 'touchstart', 'keydown']) window.addEventListener(ev, arreter, { passive: true });
   const ecart = () => {
-    const cible = cibleY(racine, id, decalageHaut);
+    const cible = cibleY(racine, decalageHaut);
     if (cible === null) return 0;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     return Math.min(Math.max(0, cible), max) - window.scrollY;
@@ -70,69 +100,63 @@ export function allerA(racine, id, decalageHaut, doux = false) {
   };
   minuteur = setTimeout(verifier, 80);
   annulerCorrection = arreter;
-  return true;
 }
 
+/** Après un changement d'onglet : si les onglets étaient collés en haut, on remonte au début de la rubrique. */
+function remonterSiBesoin(racine, decalageHaut) {
+  const y = cibleY(racine, decalageHaut);
+  if (y !== null && window.scrollY > y + 1) defiler(racine, decalageHaut, false);
+}
+
+const noter = (id) => { try { history.replaceState(null, '', `#la-carte-${id}`); } catch { /* page en bac à sable */ } };
+
 /**
- * Branche la hache, la barre collante et l'onglet actif.
+ * Branche la hache, les boutons de groupe et les pastilles.
  * @returns {() => void} pour tout débrancher avant un nouveau rendu
  */
 export function brancher(racine, carte, { decalageHaut }) {
   const a18 = racine.querySelector('.a18');
-  const nav = racine.querySelector('.nav');
-  if (!a18 || !nav) return () => {};
+  if (!a18 || !racine.querySelector('.onglets')) return () => {};
   a18.style.setProperty('--haut', `${decalageHaut}px`);
 
-  // La hache
   let dernier = null;
   const surClic = (e) => {
-    const bouton = e.target.closest?.('[data-axe]');
-    if (bouton) {
+    const hache = e.target.closest?.('[data-axe]');
+    if (hache) {
       const t = tirer(carte, dernier);
       if (!t) return;
       dernier = t.produit.nom;
       const draw = racine.querySelector('[data-draw]');
       draw.innerHTML = renderTirage(t);
       relancer(draw, 'on');
-      relancer(bouton, 'go');
+      relancer(hache, 'go');
+      ouvrir(racine, t.rubrique.id);
+      for (const v of racine.querySelectorAll('.vu')) v.classList.remove('vu');
+      const ligne = racine.querySelector(`[data-produit="${CSS.escape(`${t.rubrique.id}:${t.rubrique.produits.indexOf(t.produit)}`)}"]`);
+      if (ligne) {
+        ligne.classList.add('vu');
+        ligne.scrollIntoView?.({ block: 'center', behavior: mouvementReduit() ? 'auto' : 'smooth' });
+      }
+      return;
+    }
+    const groupe = e.target.closest?.('button[data-groupe]');
+    if (groupe) {
+      const premiere = [...racine.querySelectorAll('section[data-rubrique]')].find((s) => s.dataset.groupe === groupe.dataset.groupe);
+      if (premiere && ouvrir(racine, premiere.dataset.rubrique)) {
+        noter(premiere.dataset.rubrique);
+        remonterSiBesoin(racine, decalageHaut);
+      }
       return;
     }
     const lien = e.target.closest?.('a[data-cible]');
     if (lien) {
       e.preventDefault();
-      allerA(racine, lien.dataset.cible, decalageHaut, true);
-      try { history.replaceState(null, '', `#la-carte-${lien.dataset.cible}`); } catch { /* page en bac à sable */ }
+      if (ouvrir(racine, lien.dataset.cible)) {
+        noter(lien.dataset.cible);
+        remonterSiBesoin(racine, decalageHaut);
+      }
     }
   };
   racine.addEventListener('click', surClic);
-
-  // L'onglet de la rubrique en cours de lecture
-  const liens = [...nav.querySelectorAll('a[data-cible]')];
-  const sections = liens.map((l) => racine.getElementById(`r-${l.dataset.cible}`));
-  let actif = null;
-  let enAttente = false;
-  const majActif = () => {
-    enAttente = false;
-    const ligne = decalageHaut + nav.offsetHeight + 8;
-    let i = 0;
-    sections.forEach((s, j) => { if (s && s.getBoundingClientRect().top <= ligne) i = j; });
-    const lien = liens[i];
-    if (lien === actif) return;
-    actif?.classList.remove('on');
-    actif?.removeAttribute('aria-current');
-    lien?.classList.add('on');
-    lien?.setAttribute('aria-current', 'true');
-    actif = lien;
-    if (lien) nav.scrollLeft = lien.offsetLeft - (nav.clientWidth - lien.offsetWidth) / 2;
-  };
-  const surDefilement = () => { if (!enAttente) { enAttente = true; requestAnimationFrame(majActif); } };
-  window.addEventListener('scroll', surDefilement, { passive: true });
-  window.addEventListener('resize', surDefilement, { passive: true });
-  majActif();
-
-  return () => {
-    racine.removeEventListener('click', surClic);
-    window.removeEventListener('scroll', surDefilement);
-    window.removeEventListener('resize', surDefilement);
-  };
+  return () => racine.removeEventListener('click', surClic);
 }
