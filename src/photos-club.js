@@ -1,5 +1,5 @@
 // Les photos du club-house : cadrage des photos verticales dans les bandeaux,
-// et la « tribune » (galerie qui défile entre « À manger » et « À boire »).
+// et la galerie du club-house (en bas de chaque onglet).
 
 /** Point de la photo à garder visible quand elle est recadrée (horizontal vertical). */
 export const CADRAGE = {
@@ -14,15 +14,15 @@ export const CADRAGE = {
   'padel-revers': '50% 28%',
 };
 
-/** Ordre d'affichage de la tribune ; « alt » décrit la photo pour les personnes malvoyantes. */
-export const TRIBUNE = [
-  { photo: 'club-puissance4-famille', alt: 'Partie de Puissance 4 en famille autour d\'une pizza' },
-  { photo: 'club-salon-trinque', alt: 'Des amis trinquent dans le salon du club-house' },
-  { photo: 'club-ping-pong', alt: 'Un enfant joue au ping-pong devant les cibles de lancer de haches' },
-  { photo: 'club-tonneau-chouffe', alt: 'Discussion autour d\'un tonneau Chouffe, bières en main' },
-  { photo: 'club-puissance4', alt: 'Un petit garçon glisse un jeton de Puissance 4' },
-  { photo: 'club-discussion-chouffe', alt: 'Apéro debout entre amis au club-house' },
-  { photo: 'club-pinte', alt: 'Une pinte de 50 cl bien fraîche sur une table' },
-  { photo: 'pression-service', alt: 'Une Blanche Hermine servie à la pression' },
-  { photo: 'club-salon', alt: 'Le salon du club-house un soir d\'affluence' },
+/** Ordre d'affichage de la galerie ; « legende » s'affiche sur la photo, « alt » décrit la photo pour les personnes malvoyantes. */
+export const GALERIE = [
+  { photo: 'club-puissance4-famille', legende: 'Puissance 4 en famille', alt: 'Partie de Puissance 4 en famille autour d\'une pizza' },
+  { photo: 'club-salon-trinque', legende: 'On trinque', alt: 'Des amis trinquent dans le salon du club-house' },
+  { photo: 'club-ping-pong', legende: 'Ping-pong', alt: 'Un enfant joue au ping-pong devant les cibles de lancer de haches' },
+  { photo: 'club-tonneau-chouffe', legende: 'Debout au tonneau', alt: 'Discussion autour d\'un tonneau Chouffe, bières en main' },
+  { photo: 'club-puissance4', legende: 'Revanche', alt: 'Un petit garçon glisse un jeton de Puissance 4' },
+  { photo: 'club-discussion-chouffe', legende: 'Entre amis', alt: 'Apéro debout entre amis au club-house' },
+  { photo: 'club-pinte', legende: 'Une pinte\u00a0?', alt: 'Une pinte de 50 cl bien fraîche sur une table' },
+  { photo: 'pression-service', legende: 'À la tireuse', alt: 'Une Blanche Hermine servie à la pression' },
+  { photo: 'club-salon', legende: 'Les canapés', alt: 'Le salon du club-house un soir d\'affluence' },
 ];

@@ -7,86 +7,144 @@ import { renderCarte, renderTirage, echapper } from '../src/rendu.js';
 
 const lire = (f) => parseCSV(readFileSync(new URL(`../donnees/${f}`, import.meta.url), 'utf8'));
 const depart = () => construireCarte(lire('produits.csv'), lire('rubriques.csv'));
+const carteDe = (produits, rubriques = '') => construireCarte(parseCSV(produits), rubriques ? parseCSV(rubriques) : []);
+/** Le HTML d'une section, de son ouverture à sa fermeture. */
+const section = (html, id) => { const s = html.slice(html.indexOf(`<section id="r-${id}"`)); return s.slice(0, s.indexOf('</section>') + 10); };
+const visible = (html, id) => !/^<section[^>]*\shidden/.test(section(html, id));
 
-test('renderCarte affiche toute la feuille de match', () => {
+const DEUX_GROUPES = carteDe(
+  'rubrique,nom,prix,photo\nPizzas,Reine,11,\nFritures,Frites,5,\nBières,Pils,4,\n',
+  'rubrique,nom match,groupe,note,photo\nPizzas,Les titulaires,À manger,,club-copains-table\nFritures,Le banc,À manger,,\nBières,3e mi-temps,À boire,,pression-pichet\n',
+);
+
+test('renderCarte affiche toute la carte', () => {
   const html = renderCarte(depart(), { base: 'https://x/' });
-  for (const attendu of ['ARENA 18', 'TA FAIM', 'LANCE LA HACHE', 'Les titulaires', 'Pizzas', 'id="r-bieres-pression"',
-    '17,50', 'Halal', 'Homme du match', 'https://x/photos/pression-pichet.webp', 'href="#la-carte-pizzas"']) {
+  for (const attendu of ['La carte', 'Lancer la hache', 'Pizzas', 'id="r-bieres-pression"', '17,50', 'Halal',
+    'Coup de cœur', 'https://x/photos/pression-pichet.webp', 'href="#la-carte-pizzas"', 'Le club-house', 'À vous de jouer']) {
     assert.ok(html.includes(attendu), `manque ${attendu}`);
   }
-  for (const interdit of ["Coup d'envoi", 'undefined', 'null', 'NaN']) assert.ok(!html.includes(interdit), `contient ${interdit}`);
+  for (const interdit of ['undefined', 'null', 'NaN']) assert.ok(!html.includes(interdit), `contient ${interdit}`);
+});
+
+test('plus aucun mot foot', () => {
+  const html = renderCarte(depart(), { base: '' }) + renderCarte(DEUX_GROUPES, { base: '' });
+  assert.doesNotMatch(html, /homme du match|feuille de match|tribune|\bBUT\b|maillot|jersey|titulaires|le banc|mi-temps|ta faim|échauffement|prolongations/i);
+});
+
+test('une seule rubrique visible : la première, les autres hidden', () => {
+  const html = renderCarte(DEUX_GROUPES, { base: '' });
+  assert.ok(visible(html, 'pizzas'));
+  assert.ok(!visible(html, 'fritures'));
+  assert.ok(!visible(html, 'bieres'));
+});
+
+test('ouverte choisit la rubrique visible et son groupe', () => {
+  const html = renderCarte(DEUX_GROUPES, { base: '', ouverte: 'bieres' });
+  assert.ok(visible(html, 'bieres'));
+  assert.ok(!visible(html, 'pizzas'));
+  assert.match(html, /<button[^>]*data-groupe="À boire"[^>]*aria-pressed="true"/);
+  assert.match(html, /<button[^>]*data-groupe="À manger"[^>]*aria-pressed="false"/);
+  assert.match(html, /<a[^>]*data-cible="bieres"[^>]*aria-current="true"/);
+  assert.match(html, /<a[^>]*data-cible="pizzas"[^>]*hidden/); // pastille d'un autre groupe
+});
+
+test('ouverte inconnue : la première rubrique', () => {
+  const html = renderCarte(DEUX_GROUPES, { base: '', ouverte: 'nimporte' });
+  assert.ok(visible(html, 'pizzas'));
+});
+
+test('le titre de rubrique est son nom, avec sa signature dessinée', () => {
+  const html = renderCarte(DEUX_GROUPES, { base: '' });
+  const sig = (id) => section(html, id).match(/<h2[^>]*>.*?<\/h2>/s)[0];
+  assert.match(sig('pizzas'), />Pizzas</);
+  assert.match(sig('pizzas'), /class="m [^"]*"[^>]*aria-hidden="true"/);
+  assert.notEqual(sig('pizzas').replace('Pizzas', ''), sig('fritures').replace('Fritures', ''));
+});
+
+test('coup de cœur : grande photo si le produit a une photo, rien sinon', () => {
+  const avec = carteDe('rubrique,nom,prix,homme du match,photo\nApéro,Planche XL,"14,90",oui,apero-planche-service\nApéro,Chips,2,,\n');
+  const html = renderCarte(avec, { base: '' });
+  assert.ok(html.includes('class="coeur"'));
+  assert.ok(section(html, 'apero').includes('apero-planche-service.webp'));
+  assert.ok(html.includes('14,90'));
+  const sans = carteDe('rubrique,nom,prix,homme du match\nApéro,Planche XL,"14,90",oui\nApéro,Chips,2,\n');
+  const h2 = renderCarte(sans, { base: '' });
+  assert.ok(!h2.includes('class="coeur"'));
+  assert.ok(h2.includes('Planche XL'));
+});
+
+test('formats : le libellé entre parenthèses n\'est plus affiché', () => {
+  const html = renderCarte(carteDe('rubrique,nom,prix,formats\nBières,Pils,"3,20 | 6,00","25 cl (Échauffement) | 50 cl (Match)"\n'), { base: '' });
+  assert.ok(html.includes('25 cl'));
+  assert.ok(html.includes('50 cl'));
+  assert.ok(!html.includes('Échauffement'));
+  assert.ok(!/>Match</.test(html));
+});
+
+test('un seul groupe : pas de boutons de groupe', () => {
+  const html = renderCarte(carteDe('rubrique,nom,prix\nFritures,Frites,5\nApéro,Chips,2\n'), { base: '' });
+  assert.doesNotMatch(html, /<button[^>]*data-groupe/);
+  assert.match(html, /<a[^>]*data-cible="apero"/);
+});
+
+test('rubrique sans groupe : groupe « Autres »', () => {
+  const carte = carteDe('rubrique,nom,prix\nPizzas,Reine,11\nDivers,Glace,3\n', 'rubrique,nom match,groupe,note,photo\nPizzas,,À manger,,\n');
+  const html = renderCarte(carte, { base: '' });
+  assert.match(html, /<button[^>]*data-groupe="Autres"/);
+  assert.match(html, /<section id="r-divers"[^>]*data-groupe="Autres"/);
+});
+
+test('le club-house apparaît une fois, avec ses 9 photos et leurs légendes', () => {
+  const html = renderCarte(depart(), { base: '' });
+  assert.equal(html.split('class="club"').length - 1, 1);
+  const club = html.slice(html.indexOf('class="club"'), html.indexOf('<footer'));
+  assert.equal((club.match(/<figure/g) || []).length, 9);
+  assert.equal((club.match(/<figcaption>[^<]+<\/figcaption>/g) || []).length, 9);
+  for (const alt of club.match(/alt="[^"]*"/g)) assert.notEqual(alt, 'alt=""');
+});
+
+test('les lignes de produits portent data-produit', () => {
+  const html = renderCarte(DEUX_GROUPES, { base: '' });
+  assert.match(section(html, 'pizzas'), /data-produit="pizzas:0"/);
+  assert.match(section(html, 'bieres'), /data-produit="bieres:0"/);
+});
+
+test('rubrique sans photo : pas de cadre photo', () => {
+  const html = renderCarte(DEUX_GROUPES, { base: '' });
+  assert.ok(!section(html, 'fritures').includes('class="frame"'));
+  assert.ok(section(html, 'pizzas').includes('class="frame"'));
 });
 
 test('echapper neutralise le HTML saisi dans le Sheet', () => {
   assert.equal(echapper(`<b>Fish & "chips"</b>`), '&lt;b&gt;Fish &amp; &quot;chips&quot;&lt;/b&gt;');
-  const carte = construireCarte(parseCSV('rubrique,nom,prix\nFritures,"<b>Fish & ""chips""</b>",9\n'), []);
+  const carte = carteDe('rubrique,nom,prix\nFritures,"<b>Fish & ""chips""</b>",9\n');
   assert.ok(renderCarte(carte, { base: '' }).includes('&lt;b&gt;Fish &amp; &quot;chips&quot;&lt;/b&gt;'));
 });
 
-test('rubrique sans photo : bandeau uni', () => {
-  const carte = construireCarte(parseCSV('rubrique,nom,prix\nFritures,Frites,4\n'), []);
-  assert.ok(renderCarte(carte, { base: '' }).includes('band uni'));
-});
-
-test('renderTirage annonce le but', () => {
+test('renderTirage propose le produit, sans mot foot', () => {
   const carte = depart();
   const r = carte.rubriques.find((x) => x.id === 'bieres-pression');
   const html = renderTirage({ rubrique: r, produit: r.produits[0], prix: r.produits[0].prix[3] });
-  assert.ok(html.includes('BUT !'));
+  assert.ok(html.includes('Pour vous'));
   assert.ok(html.includes(r.produits[0].nom));
   assert.ok(html.includes('1,5 L'));
-});
-
-test('la tribune (photos du club-house) se place entre « À manger » et « À boire »', () => {
-  const html = renderCarte(depart(), { base: 'https://x/' });
-  assert.equal(html.split('class="tribune"').length - 1, 1);
-  const tribune = html.indexOf('class="tribune"');
-  assert.ok(tribune > html.indexOf('id="r-apero"'));
-  assert.ok(tribune < html.indexOf('id="r-bieres-pression"'));
-  const bloc = html.slice(tribune, html.indexOf('</section>', tribune));
-  assert.ok(bloc.includes('https://x/photos/club-ping-pong.webp'));
-  assert.ok((bloc.match(/<img /g) || []).length >= 8);
-  assert.ok(!bloc.includes('loading="eager"'));
-  for (const alt of bloc.match(/alt="[^"]*"/g)) assert.notEqual(alt, 'alt=""');
-});
-
-test('la tribune va à la fin quand la carte n\'a qu\'un seul groupe', () => {
-  const carte = construireCarte(parseCSV('rubrique,nom,prix\nFritures,Frites,4\n'), []);
-  const html = renderCarte(carte, { base: '' });
-  assert.ok(html.indexOf('class="tribune"') > html.indexOf('id="r-fritures"'));
-  assert.ok(html.indexOf('class="tribune"') < html.indexOf('class="final'));
+  assert.doesNotMatch(html, /\bBUT\b|Prolongations/);
 });
 
 test('le haut de carte montre le club-house en vue d\'ensemble', () => {
   const html = renderCarte(depart(), { base: 'https://x/' });
   const haut = html.slice(html.indexOf('class="hero'), html.indexOf('</header>'));
   assert.ok(haut.includes('https://x/photos/club-ambiance.webp'));
-  assert.ok(!haut.includes('padel-revers'));
 });
 
 test('« À vous de jouer » est posé sur la photo de padel', () => {
   const html = renderCarte(depart(), { base: 'https://x/' });
-  const fin = html.slice(html.indexOf('class="final'));
+  const fin = html.slice(html.indexOf('class="fin'));
   assert.ok(fin.includes('https://x/photos/padel-revers.webp'));
   assert.ok(fin.includes('À vous de jouer'));
 });
 
-test('les photos verticales sont cadrées sur le sujet dans les bandeaux', () => {
-  const carte = construireCarte(parseCSV('rubrique,nom,prix\nApéro,Chips,2\n'), parseCSV('rubrique,nom match,groupe,note,photo\nApéro,L\'échauffement,,,apero-planche-table\n'));
+test('les photos verticales sont cadrées sur le sujet', () => {
+  const carte = carteDe('rubrique,nom,prix\nApéro,Chips,2\n', 'rubrique,nom match,groupe,note,photo\nApéro,,,,apero-planche-table\n');
   assert.match(renderCarte(carte, { base: '' }), /apero-planche-table\.jpg"[^>]*style="object-position:\s*50% 6\d%"/);
-});
-
-test('chaque rubrique a son propre maillot, le même pour toutes ses lignes', () => {
-  const carte = construireCarte(parseCSV('rubrique,nom,prix\nPizzas,Reine,11\nPizzas,Diavola,12\nFritures,Frites,5\nFritures,Wings,8\n'), []);
-  const html = renderCarte(carte, { base: '' });
-  const maillots = (id) => {
-    const bloc = html.slice(html.indexOf(`id="r-${id}"`));
-    return [...bloc.slice(0, bloc.indexOf('</section>')).matchAll(/class="jersey ([a-z-]+)"/g)].map((m) => m[1]);
-  };
-  const [p1, p2] = maillots('pizzas');
-  const [f1, f2] = maillots('fritures');
-  assert.ok(p1 && f1, 'chaque ligne porte un maillot');
-  assert.equal(p1, p2);
-  assert.equal(f1, f2);
-  assert.notEqual(p1, f1);
 });

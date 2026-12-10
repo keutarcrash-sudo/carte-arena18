@@ -33,8 +33,9 @@ test('la carte de départ est complète et sans ligne fautive', () => {
   assert.equal(par.apero.photo, 'apero-planche-table');
   assert.equal(par.apero.hommeDuMatch.nom, 'Planche mixte XL');
   assert.equal(par.apero.hommeDuMatch.photo, 'apero-planche-service');
-  assert.equal(par.fritures.photo, 'club-copains-table');
+  assert.equal(par.fritures.photo, 'club-pinte');
+  assert.equal(par.pizzas.photo, 'club-copains-table');
   assert.equal(par['vins-cocktails'].photo, 'vins-discussion');
-  assert.equal(par['bieres-pression'].note, "De l'échauffement en 25 cl aux prolongations en 1,5 L.");
+  assert.equal(par['bieres-pression'].note, 'Du 25 cl au pichet de 1,5 L.');
   assert.equal(compterProduits(carte), 52);
 });
