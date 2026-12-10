@@ -9,7 +9,7 @@ Vous changez une case, la carte suit toute seule.
 Le Sheet a deux onglets :
 
 - **Produits** : une ligne par produit.
-- **Rubriques** : une ligne par rubrique (Pizzas, Fritures…), avec son nom « match » et sa photo.
+- **Rubriques** : une ligne par rubrique (Pizzas, Fritures…), avec son groupe, sa phrase et sa photo.
 
 ---
 
@@ -22,10 +22,10 @@ Le Sheet a deux onglets :
 | `description` | La petite ligne sous le nom (facultatif). | `Mozzarella et basilic` |
 | `prix` | Le prix. Virgule ou point, avec ou sans « € ». | `9,50` |
 | `formats` | Seulement pour les produits à plusieurs tailles (voir plus bas). | `25 cl \| 50 cl` |
-| `tag` | Une petite étiquette jaune (facultatif). | `Halal` |
-| `homme du match` | `oui` pour mettre ce produit en vedette dans sa rubrique. | `oui` |
+| `tag` | Une petite étiquette (facultatif). | `Halal` |
+| `homme du match` | `oui` pour mettre ce produit en « Coup de cœur » (grande photo en haut de sa rubrique). La colonne garde son ancien nom, ne la renommez pas. | `oui` |
 | `visible` | `non` pour cacher le produit (rupture). Vide = affiché. | `non` |
-| `photo` | Photo de l'homme du match (facultatif, voir « Ajouter une photo »). | `pizza-montagnarde` |
+| `photo` | Photo du produit en « Coup de cœur ». **Sans photo, pas de grande carte** : le produit reste simplement dans la liste. | `pizza-montagnarde` |
 
 ## Les gestes courants
 
@@ -37,13 +37,11 @@ Cliquez sur la case `prix` du produit, tapez le nouveau prix, validez.
 Insérez une ligne **à l'endroit où vous voulez le voir** (clic droit sur un numéro de ligne → « Insérer 1 ligne au-dessus »), puis remplissez au moins `rubrique`, `nom` et `prix`.
 > Exemple : `Pizzas` · `Calzone` · `Tomate, jambon, œuf` · `12,50`
 
-Les numéros sur les maillots se mettent à jour tout seuls.
-
 ### Cacher un produit en rupture
 Écrivez `non` dans sa colonne `visible`. Pour le remettre, effacez le `non`.
 > Plus de Chouffe Rouge ce soir → `visible` = `non`.
 
-### Changer l'homme du match
+### Changer le « Coup de cœur »
 Effacez `oui` sur l'ancien produit et écrivez `oui` sur le nouveau. S'il y a plusieurs `oui` dans une même rubrique, c'est le premier en partant du haut qui gagne.
 
 ### Changer l'ordre
@@ -51,22 +49,20 @@ L'ordre des lignes du Sheet = l'ordre sur la carte.
 - Pour les **produits** : déplacez les lignes dans l'onglet Produits (sélectionnez la ligne, puis glissez-la).
 - Pour les **rubriques** : déplacez les lignes dans l'onglet Rubriques.
 
-### Renommer une rubrique ou son nom « match »
-Dans l'onglet **Rubriques** :
-- `nom match` : le gros titre façon foot (« Les titulaires », « 3e mi-temps »…). Vous pouvez le changer librement.
-- `rubrique` : le vrai nom (« Pizzas »), toujours affiché en petit sous le nom match.
+### Renommer une rubrique
+Dans l'onglet **Rubriques**, la colonne `rubrique` est le titre affiché (« Pizzas »). La colonne `nom match` ne sert plus : vous pouvez la laisser telle quelle ou la vider.
 
-**Attention** : si vous changez le vrai nom (`rubrique`), changez-le aussi sur **toutes** les lignes de l'onglet Produits. Sinon, ces produits se retrouvent dans une rubrique à part, en bas de la carte (rien ne disparaît, mais c'est le signe qu'il y a une faute de frappe).
+**Attention** : si vous changez le nom (`rubrique`), changez-le aussi sur **toutes** les lignes de l'onglet Produits. Sinon, ces produits se retrouvent dans une rubrique à part, sous un bouton « Autres » (rien ne disparaît, mais c'est le signe qu'il y a une faute de frappe).
 
 Autres colonnes de l'onglet Rubriques :
-- `groupe` : « À manger » ou « À boire ». Sert à séparer la barre des rubriques en deux.
+- `groupe` : « À manger » ou « À boire ». Ce sont les deux gros boutons en haut de la carte. Une rubrique sans groupe va dans un bouton « Autres ».
 - `note` : une phrase sous le titre (facultatif).
-- `photo` : la photo du bandeau (voir plus bas).
+- `photo` : la grande photo en haut de la rubrique (voir plus bas).
 
 ### Mettre plusieurs prix (bières pression, vins…)
-Séparez les prix par une barre verticale `|`, et les formats de la même façon, **dans le même ordre**. Le texte entre parenthèses est le petit nom « match » du format.
+Séparez les prix par une barre verticale `|`, et les formats de la même façon, **dans le même ordre**. Un texte entre parenthèses dans `formats` n'est plus affiché (vous pouvez l'effacer).
 > `prix` = `3,20 | 4,10 | 6,00 | 17,50`
-> `formats` = `25 cl (Échauffement) | 33 cl (1re période) | 50 cl (Match) | 1,5 L (Prolongations)`
+> `formats` = `25 cl | 33 cl | 50 cl | 1,5 L`
 
 Pas de verre pour un vin ? Mettez un tiret : `— | 28,00`. La case affichera « — ».
 
@@ -83,13 +79,13 @@ Mettez simplement le format dans `formats` (par exemple `33 cl`) : il s'afficher
 3. Cliquez sur **« Add file » → « Upload files »**, glissez la photo, puis cliquez sur le bouton vert **« Commit changes »**.
 4. Attendez environ 3 minutes : GitHub prépare la photo pour les téléphones (taille réduite, sans retouche).
 5. Dans le Sheet, écrivez le nom **sans le `.jpg`** dans la colonne `photo` :
-   - de l'onglet **Rubriques** pour le bandeau d'une rubrique ;
-   - de l'onglet **Produits** pour la photo de l'homme du match.
+   - de l'onglet **Rubriques** pour la grande photo d'une rubrique ;
+   - de l'onglet **Produits** pour la photo du « Coup de cœur ».
 
-Si une photo est introuvable (faute dans le nom), la carte ne casse pas : le bandeau s'affiche en bleu uni.
+Si une photo est introuvable (faute dans le nom), la carte ne casse pas : la photo n'apparaît simplement pas.
 
-## « Lance la hache »
-Le bouton tire au sort un produit de toute la carte (avec un de ses formats). Il n'y a rien à régler : un produit caché (`visible` = `non`) ne sort jamais.
+## « Lancer la hache »
+Le bouton tire au sort un produit de toute la carte (avec un de ses formats), ouvre sa rubrique et surligne sa ligne. Il n'y a rien à régler : un produit caché (`visible` = `non`) ne sort jamais.
 
 ## Si quelque chose ne va pas
 

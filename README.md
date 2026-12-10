@@ -1,6 +1,6 @@
 # Carte Arena 18
 
-La carte du bar d'Arena 18 (padel, foot five, lancer de haches, à Caudan), façon « feuille de match ».
+La carte du bar d'Arena 18 (padel, foot five, lancer de haches, à Caudan), mise en avant du club-house : onglets, grandes photos, couleurs Arena.
 Elle s'intègre dans WordPress avec un seul bloc HTML, et ses données viennent d'un Google Sheet publié.
 
 - Pour mettre à jour la carte (sans coder) : [docs/mode-d-emploi.md](docs/mode-d-emploi.md)
